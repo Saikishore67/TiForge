@@ -1,0 +1,137 @@
+.sticky-countdown {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  min-height: var(--countdown-strip-height);
+  display: flex;
+  align-items: center;
+  background-color: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(198, 164, 91, 0.25);
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-editorial),
+    transform var(--duration-base) var(--ease-editorial);
+}
+
+.sticky-countdown--visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sticky-countdown__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+}
+
+.sticky-countdown__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.sticky-countdown__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+}
+
+.sticky-countdown__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sticky-countdown__unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.sticky-countdown__value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.sticky-countdown__label {
+  font-size: 0.6875rem;
+  color: var(--color-grey);
+  text-transform: uppercase;
+}
+
+.sticky-countdown__sep {
+  color: var(--color-border-strong);
+  font-size: 0.8125rem;
+}
+
+.sticky-countdown__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sticky-countdown__date {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+  white-space: nowrap;
+}
+
+.sticky-countdown__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-grey);
+  transition:
+    color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.sticky-countdown__dismiss:hover {
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 767px) {
+  .sticky-countdown__date {
+    display: none;
+  }
+
+  .sticky-countdown__brand {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .sticky-countdown__timer {
+    gap: 0.45rem;
+  }
+
+  .sticky-countdown__value {
+    font-size: 0.8125rem;
+  }
+}

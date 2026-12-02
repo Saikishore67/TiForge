@@ -1,0 +1,67 @@
+:root {
+  /* Core Palette — Industrial Gold */
+  --color-black: #090909;
+  --color-black-soft: #0d0d0d;
+  --color-graphite: #171717;
+  --color-graphite-light: #222222;
+
+  --color-border: #333333;
+  --color-border-strong: #4a4a4a;
+
+  --color-gold: #c6a45b;
+  --color-gold-light: #e8d9b5;
+  --color-gold-deep: #96763a;
+
+  --color-white: #f5f3ee;
+  --color-white-muted: #d2d0ca;
+  --color-grey: #a5a5a5;
+  --color-grey-dark: #777777;
+
+  /* Supplementary Podium Accents */
+  --color-silver: #bfc4ca;
+  --color-bronze: #b47a4b;
+
+  /* Functional */
+  --color-error: #d9534f;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(
+    110deg,
+    #96763a 0%,
+    #c6a45b 48%,
+    #e8d9b5 100%
+  );
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-hero: clamp(3rem, 9vw, 9rem);
+  --text-section: clamp(2.5rem, 6vw, 6rem);
+  --text-heading: clamp(2rem, 4vw, 4rem);
+  --text-card: clamp(1.35rem, 2vw, 2rem);
+  --text-body-lg: clamp(1rem, 1.25vw, 1.25rem);
+  --text-body: clamp(0.95rem, 1.1vw, 1.125rem);
+  --text-sm: clamp(0.8125rem, 0.95vw, 0.9375rem);
+  --text-eyebrow: clamp(0.6875rem, 0.8vw, 0.8125rem);
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter-x: clamp(20px, 4.5vw, 64px);
+  --section-py: clamp(64px, 10vw, 144px);
+  --navbar-height: 76px;
+  --countdown-strip-height: 44px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+}
