@@ -70,7 +70,6 @@ export function TapeDivider({ visible = true }: TapeDividerProps) {
         <ArcaneCube
           autoRotate={true}
           interactive={true}
-          showLabel={true}
           className="arcane-cube--divider"
         />
       </div>
