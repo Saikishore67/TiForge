@@ -1,19 +1,42 @@
 .tape-divider {
   position: relative;
   width: 100%;
-  height: clamp(124px, 13vw, 148px);
-  margin-top: -8px;
+  height: clamp(275px, 29vw, 385px);
+  margin-top: 0;
   background-color: var(--color-black);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  z-index: 4;
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 6;
   opacity: 0;
   transform: translateY(16px);
   transition:
     opacity 650ms var(--ease-editorial),
     transform 650ms var(--ease-editorial);
+}
+
+.tape-divider__cube-slot {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tape-divider__cube-halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(9, 9, 9, 0.88) 0%,
+    rgba(198, 164, 91, 0.14) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: -1;
 }
 
 .tape-divider--visible {
@@ -160,7 +183,7 @@
 
 @media (max-width: 767px) {
   .tape-divider {
-    height: 104px;
+    height: 245px;
   }
 
   .tape-strip--ltr {

@@ -1,3 +1,4 @@
+import ArcaneCube from '@/components/ArcaneCube/ArcaneCube';
 import './TapeDivider.css';
 
 const LTR_ITEMS = [
@@ -39,11 +40,8 @@ interface TapeDividerProps {
 
 export function TapeDivider({ visible = true }: TapeDividerProps) {
   return (
-    <div
-      className={`tape-divider ${visible ? 'tape-divider--visible' : ''}`}
-      aria-hidden="true"
-    >
-      <div className="tape-divider__grid-lines">
+    <div className={`tape-divider ${visible ? 'tape-divider--visible' : ''}`}>
+      <div className="tape-divider__grid-lines" aria-hidden="true">
         <span className="tape-divider__grid-line" />
         <span className="tape-divider__grid-line" />
         <span className="tape-divider__grid-line" />
@@ -51,7 +49,7 @@ export function TapeDivider({ visible = true }: TapeDividerProps) {
       </div>
 
       {/* Left is lower, right is higher — scrolls right to left */}
-      <div className="tape-strip tape-strip--rtl">
+      <div className="tape-strip tape-strip--rtl" aria-hidden="true">
         <div className="tape-strip__track">
           <TapeHalf items={RTL_ITEMS} />
           <TapeHalf items={RTL_ITEMS} />
@@ -59,11 +57,22 @@ export function TapeDivider({ visible = true }: TapeDividerProps) {
       </div>
 
       {/* Left is up, right is down — scrolls left to right */}
-      <div className="tape-strip tape-strip--ltr">
+      <div className="tape-strip tape-strip--ltr" aria-hidden="true">
         <div className="tape-strip__track">
           <TapeHalf items={LTR_ITEMS} />
           <TapeHalf items={LTR_ITEMS} />
         </div>
+      </div>
+
+      {/* Centered interactive 3D ArcaneCube at the ribbon intersection */}
+      <div className="tape-divider__cube-slot">
+        <div className="tape-divider__cube-halo" aria-hidden="true" />
+        <ArcaneCube
+          autoRotate={true}
+          interactive={true}
+          showLabel={true}
+          className="arcane-cube--divider"
+        />
       </div>
     </div>
   );

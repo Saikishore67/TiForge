@@ -7,6 +7,7 @@ import { useSectionReveal } from '@/hooks/useSectionReveal';
 import { AboutSection } from '@/sections/AboutSection';
 import { CountdownSection } from '@/sections/CountdownSection';
 import { HeroSection } from '@/sections/HeroSection';
+import { ProblemStatementsSection } from '@/sections/ProblemStatementsSection';
 import './App.css';
 
 interface SectionPlaceholder {
@@ -17,12 +18,6 @@ interface SectionPlaceholder {
 }
 
 const UPCOMING_SECTIONS: SectionPlaceholder[] = [
-  {
-    id: 'problem-statements',
-    eyebrow: '04 / PROBLEM STATEMENTS',
-    title: 'Competition Tracks',
-    note: 'Placeholder anchor for Section 04 — Six official engineering tracks and challenge modals.',
-  },
   {
     id: 'timeline',
     eyebrow: '07 / SCHEDULE',
@@ -57,7 +52,7 @@ function PlaceholderSection({
     revealRefs.current[index] = el;
   };
 
-  useSectionReveal(sectionRef, revealRefs, { start: 'top 76%', end: 'top 34%' });
+  useSectionReveal(sectionRef, revealRefs, { start: 'top 68%', end: 'top 28%' });
 
   return (
     <section
@@ -100,6 +95,7 @@ function App() {
         <TapeDivider visible={heroRevealed} />
         <CountdownSection ref={countdownSectionRef} />
         <AboutSection />
+        <ProblemStatementsSection />
 
         {UPCOMING_SECTIONS.map((section, index) => (
           <PlaceholderSection
