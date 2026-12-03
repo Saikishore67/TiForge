@@ -15,7 +15,6 @@ export type ArcaneCubeProps = {
   className?: string;
   autoRotate?: boolean;
   interactive?: boolean;
-  showLabel?: boolean;
 };
 
 function ShinyMetal({
@@ -268,7 +267,6 @@ export default function ArcaneCube({
   className = '',
   autoRotate = true,
   interactive = true,
-  showLabel = false,
 }: ArcaneCubeProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
