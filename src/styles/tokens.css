@@ -1,21 +1,21 @@
 :root {
-  /* Core Palette — Industrial Gold */
-  --color-black: #090909;
-  --color-black-soft: #0d0d0d;
-  --color-graphite: #171717;
-  --color-graphite-light: #222222;
+  /* Core Palette — Beyond the Blueprint */
+  --color-black: #07111f;
+  --color-black-soft: #0b1b30;
+  --color-graphite: #10243e;
+  --color-graphite-light: #163152;
 
-  --color-border: #333333;
-  --color-border-strong: #4a4a4a;
+  --color-border: rgba(156, 199, 230, 0.2);
+  --color-border-strong: rgba(66, 221, 245, 0.38);
 
-  --color-gold: #c6a45b;
-  --color-gold-light: #e8d9b5;
-  --color-gold-deep: #96763a;
+  --color-gold: #42ddf5;
+  --color-gold-light: #edf6ff;
+  --color-gold-deep: #287bff;
 
-  --color-white: #f5f3ee;
-  --color-white-muted: #d2d0ca;
-  --color-grey: #a5a5a5;
-  --color-grey-dark: #777777;
+  --color-white: #edf6ff;
+  --color-white-muted: rgba(225, 239, 251, 0.78);
+  --color-grey: #8fb3d6;
+  --color-grey-dark: #5c7fa3;
 
   /* Supplementary Podium Accents */
   --color-silver: #bfc4ca;
@@ -27,9 +27,9 @@
   /* Gradients */
   --gradient-gold: linear-gradient(
     110deg,
-    #96763a 0%,
-    #c6a45b 48%,
-    #e8d9b5 100%
+    #287bff 0%,
+    #42ddf5 52%,
+    #edf6ff 100%
   );
 
   /* Typography */

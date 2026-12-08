@@ -1,11 +1,9 @@
 import { useEffect, useId, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import aboutBottomPlaceholder from '@/assets/tiforge-1/about-bottom-placeholder.svg';
-import aboutMainPlaceholder from '@/assets/tiforge-1/about-main-placeholder.svg';
-import aboutTopPlaceholder from '@/assets/tiforge-1/about-top-placeholder.svg';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/Buttons/SecondaryButton';
+import { BlueprintWireframe } from '@/components/BlueprintWireframe/BlueprintWireframe';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './AboutSection.css';
 
@@ -146,6 +144,7 @@ export function AboutSection() {
       className="about-section"
       aria-label="What is TiForge?"
     >
+      <BlueprintWireframe variant="about" />
       <div className="about-section__grid-lines" aria-hidden="true">
         <span className="about-section__grid-line" />
         <span className="about-section__grid-line" />
@@ -191,7 +190,7 @@ export function AboutSection() {
           {/* Right Column: Three overlapping folder-shaped TiForge 1.0 frames */}
           <div className="about-visuals">
             <FolderFrame
-              src={aboutTopPlaceholder}
+              src="/assets/about/left.jpg"
               alt="TiForge 1.0 supporting photograph placeholder 1"
               width={300}
               height={340}
@@ -201,7 +200,7 @@ export function AboutSection() {
             />
 
             <FolderFrame
-              src={aboutBottomPlaceholder}
+              src="/assets/about/right.jpg"
               alt="TiForge 1.0 supporting photograph placeholder 2"
               width={340}
               height={280}
@@ -211,7 +210,7 @@ export function AboutSection() {
             />
 
             <FolderFrame
-              src={aboutMainPlaceholder}
+              src="/assets/about/center.jpg"
               alt="TiForge 1.0 main event photograph placeholder"
               width={480}
               height={300}

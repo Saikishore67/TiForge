@@ -10,132 +10,287 @@ type Photo = {
   id: string;
   category: string;
   title: string;
-  colors: [string, string, string];
-  composition: 'arc' | 'grid' | 'beam';
+  src: string;
 };
 
-// Color treatments mark future photo slots; they are not event photographs.
 const PHOTOS: Photo[] = [
-  { id: '01', category: 'THE PEOPLE', title: 'Built together.', colors: ['#493c28', '#181714', '#c6a45b'], composition: 'arc' },
-  { id: '02', category: 'THE PROCESS', title: 'Ideas in motion.', colors: ['#343a37', '#111514', '#91a18c'], composition: 'grid' },
-  { id: '03', category: 'THE EXPERIENCE', title: 'A stage for ideas.', colors: ['#514039', '#171311', '#cf9d76'], composition: 'beam' },
-  { id: '04', category: 'THE INNOVATION', title: 'Made to matter.', colors: ['#343c4a', '#101318', '#8b9eb9'], composition: 'grid' },
-  { id: '05', category: 'THE ENERGY', title: 'Beyond the ordinary.', colors: ['#493735', '#171211', '#bd786c'], composition: 'beam' },
-  { id: '06', category: 'THE COMMUNITY', title: 'One shared vision.', colors: ['#414337', '#151610', '#b3ae79'], composition: 'arc' },
-  { id: '07', category: 'THE MOMENTS', title: 'Worth remembering.', colors: ['#473f32', '#171512', '#c3a978'], composition: 'grid' },
-  { id: '08', category: 'THE LEGACY', title: 'Where it began.', colors: ['#363b3c', '#121516', '#9eaaa9'], composition: 'beam' },
+  { id: '01', category: 'THE CHAMPIONS', title: 'TiForge 1.0 HackTiVate overall winners on stage.', src: '/assets/gallery/01.jpg' },
+  { id: '02', category: 'SECOND PLACE', title: 'Runners-up celebrated for engineering excellence.', src: '/assets/gallery/02.jpg' },
+  { id: '03', category: 'THIRD PLACE', title: 'Podium finishers recognized at the finale.', src: '/assets/gallery/03.jpg' },
+  { id: '04', category: 'THE CREW', title: 'Organizers, faculty, and volunteers behind TiForge 1.0.', src: '/assets/gallery/04.jpg' },
+  { id: '05', category: 'THE JURY', title: 'Industry mentors and judges evaluating live prototypes.', src: '/assets/gallery/05.jpg' },
+  { id: '06', category: 'FELICITATION', title: 'Honoring contributors and partners on the main stage.', src: '/assets/gallery/06.jpg' },
+  { id: '07', category: 'THE PITCH', title: 'Teams presenting their solutions to the panel.', src: '/assets/gallery/07.jpg' },
+  { id: '08', category: 'THE ARENA', title: '24+ hours of building, debugging, and collaboration.', src: '/assets/gallery/08.jpg' },
 ];
 
 export function GallerySection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const dialOuterRef = useRef<SVGGElement | null>(null);
+  const dialInnerRef = useRef<SVGGElement | null>(null);
+  const dialLeftOuterRef = useRef<SVGGElement | null>(null);
+  const dialLeftInnerRef = useRef<SVGGElement | null>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const reducedMotion = usePrefersReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const handleSelectItem = (index: number) => {
+    const trigger = triggerRef.current;
+    if (trigger && window.innerWidth >= 768 && !prefersReducedMotion) {
+      const totalSteps = PHOTOS.length - 1;
+      const targetScroll = trigger.start + (index / totalSteps) * (trigger.end - trigger.start);
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    } else {
+      setActiveIndex(index);
+    }
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || reducedMotion) return;
+    if (!section || prefersReducedMotion) return;
 
-    const context = gsap.context(() => {
-      const header = section.querySelector<HTMLElement>('.forge-gallery__header');
-      const cards = Array.from(section.querySelectorAll<HTMLElement>('.forge-gallery__card'));
+    const totalSteps = PHOTOS.length - 1;
 
-      if (header) {
-        gsap.fromTo(header, { opacity: 0, y: 22 }, {
-          opacity: 1,
-          y: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: header, start: 'top 88%', end: 'top 58%', scrub: true },
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${totalSteps * 300}`,
+      pin: true,
+      pinSpacing: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const exact = self.progress * totalSteps;
+        const current = Math.min(totalSteps, Math.floor(exact));
+        const local = exact - current;
+
+        setActiveIndex(Math.min(PHOTOS.length - 1, Math.round(exact)));
+
+        if (dialOuterRef.current) {
+          gsap.set(dialOuterRef.current, {
+            rotation: self.progress * 180,
+            transformOrigin: 'center center',
+          });
+        }
+        if (dialInnerRef.current) {
+          gsap.set(dialInnerRef.current, {
+            rotation: self.progress * -270,
+            transformOrigin: 'center center',
+          });
+        }
+        if (dialLeftOuterRef.current) {
+          gsap.set(dialLeftOuterRef.current, {
+            rotation: self.progress * -180,
+            transformOrigin: 'center center',
+          });
+        }
+        if (dialLeftInnerRef.current) {
+          gsap.set(dialLeftInnerRef.current, {
+            rotation: self.progress * 270,
+            transformOrigin: 'center center',
+          });
+        }
+
+        cardRefs.current.forEach((card, index) => {
+          if (!card) return;
+
+          if (index < current) {
+            gsap.set(card, {
+              yPercent: 115,
+              rotation: 8,
+              opacity: 0,
+              scale: 0.96,
+            });
+          } else if (index === current && current < totalSteps) {
+            gsap.set(card, {
+              yPercent: local * 115,
+              rotation: local * 8,
+              opacity: 1 - local * 0.95,
+              scale: 1 - local * 0.04,
+            });
+          } else {
+            const depth = index - current;
+            gsap.set(card, {
+              yPercent: 0,
+              rotation: depth === 0 ? 0 : (depth % 2 === 1 ? -3 : 2.5) * Math.min(depth, 2),
+              opacity: depth <= 3 ? 1 : 0,
+              scale: Math.max(0.88, 1 - depth * 0.035),
+            });
+          }
         });
-      }
+      },
+    });
 
-      cards.forEach((card, index) => {
-        const firstCard = index === 0;
-        gsap.fromTo(card,
-          { opacity: 0, x: firstCard ? 0 : 96, y: firstCard ? 16 : 0 },
-          {
-            opacity: 1,
-            x: 0,
-            y: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-              end: 'top 56%',
-              scrub: true,
-              onEnter: () => setActiveIndex(index),
-              onEnterBack: () => setActiveIndex(index),
-            },
-          },
-        );
-      });
-    }, section);
+    triggerRef.current = trigger;
 
-    ScrollTrigger.refresh();
-    return () => context.revert();
-  }, [reducedMotion]);
+    return () => {
+      triggerRef.current = null;
+      trigger.kill();
+    };
+  }, [prefersReducedMotion]);
 
   return (
-    <section ref={sectionRef} id="gallery" className="forge-gallery" aria-labelledby="forge-gallery-title">
+    <section
+      ref={sectionRef}
+      id="gallery"
+      className="forge-gallery"
+      aria-labelledby="forge-gallery-title"
+    >
+      <svg
+        className="forge-gallery__dial forge-gallery__dial--left"
+        viewBox="0 0 800 800"
+        aria-hidden="true"
+      >
+        <g ref={dialLeftOuterRef}>
+          <circle
+            cx="400"
+            cy="400"
+            r="340"
+            fill="none"
+            stroke="rgba(66, 221, 245, 0.14)"
+            strokeWidth="1.2"
+            strokeDasharray="10 14"
+          />
+          <circle
+            cx="400"
+            cy="400"
+            r="285"
+            fill="none"
+            stroke="rgba(40, 123, 255, 0.2)"
+            strokeWidth="1"
+            strokeDasharray="4 18"
+          />
+        </g>
+        <g ref={dialLeftInnerRef}>
+          <circle
+            cx="400"
+            cy="400"
+            r="210"
+            fill="none"
+            stroke="rgba(66, 221, 245, 0.18)"
+            strokeWidth="1.2"
+            strokeDasharray="24 12 4 12"
+          />
+          <line x1="400" y1="165" x2="400" y2="195" stroke="rgba(66, 221, 245, 0.4)" strokeWidth="1.5" />
+          <line x1="400" y1="605" x2="400" y2="635" stroke="rgba(66, 221, 245, 0.4)" strokeWidth="1.5" />
+          <line x1="165" y1="400" x2="195" y2="400" stroke="rgba(66, 221, 245, 0.4)" strokeWidth="1.5" />
+          <line x1="605" y1="400" x2="635" y2="400" stroke="rgba(66, 221, 245, 0.4)" strokeWidth="1.5" />
+        </g>
+      </svg>
+
+      <svg
+        className="forge-gallery__dial"
+        viewBox="0 0 800 800"
+        aria-hidden="true"
+      >
+        <g ref={dialOuterRef}>
+          <circle
+            cx="400"
+            cy="400"
+            r="340"
+            fill="none"
+            stroke="rgba(66, 221, 245, 0.16)"
+            strokeWidth="1.2"
+            strokeDasharray="10 14"
+          />
+          <circle
+            cx="400"
+            cy="400"
+            r="285"
+            fill="none"
+            stroke="rgba(40, 123, 255, 0.22)"
+            strokeWidth="1"
+            strokeDasharray="4 18"
+          />
+        </g>
+        <g ref={dialInnerRef}>
+          <circle
+            cx="400"
+            cy="400"
+            r="210"
+            fill="none"
+            stroke="rgba(66, 221, 245, 0.2)"
+            strokeWidth="1.2"
+            strokeDasharray="24 12 4 12"
+          />
+          <line x1="400" y1="165" x2="400" y2="195" stroke="rgba(66, 221, 245, 0.45)" strokeWidth="1.5" />
+          <line x1="400" y1="605" x2="400" y2="635" stroke="rgba(66, 221, 245, 0.45)" strokeWidth="1.5" />
+          <line x1="165" y1="400" x2="195" y2="400" stroke="rgba(66, 221, 245, 0.45)" strokeWidth="1.5" />
+          <line x1="605" y1="400" x2="635" y2="400" stroke="rgba(66, 221, 245, 0.45)" strokeWidth="1.5" />
+        </g>
+      </svg>
+
       <div className="container forge-gallery__container">
-        <header className="forge-gallery__header">
-          <div>
-            <p className="forge-gallery__eyebrow">08 / THE ARCHIVE <span>— TIFORGE 1.0</span></p>
-            <h2 id="forge-gallery-title" className="forge-gallery__heading">
-              MOMENTS THAT<br /><em>BUILT US.</em>
-            </h2>
-            <p className="forge-gallery__intro">
-              The people, the pressure, the breakthroughs. A look back at where the next chapter began.
-            </p>
-          </div>
-          <p className="forge-gallery__count" aria-live="polite" aria-atomic="true">
-            <strong>{String(activeIndex + 1).padStart(2, '0')}</strong> / {String(PHOTOS.length).padStart(2, '0')}
-          </p>
-        </header>
+        <div className="forge-gallery__layout">
+          {/* Left column: Header + numbered list */}
+          <div className="forge-gallery__left">
+            <header className="forge-gallery__header">
+              <p className="forge-gallery__eyebrow">08 / THE ARCHIVE <span>— TIFORGE 1.0</span></p>
+              <h2 id="forge-gallery-title" className="forge-gallery__heading">
+                MOMENTS THAT <em>BUILT US.</em>
+              </h2>
+            </header>
 
-        <div className="forge-gallery__grid" aria-label="TiForge 1.0 photo gallery">
-          {PHOTOS.map((photo, index) => (
-            <article
-              key={photo.id}
-              className={`forge-gallery__card ${activeIndex === index ? 'is-active' : ''}`}
-              role="group"
-              aria-label={`${photo.category}: ${photo.title}; photo placeholder`}
-              aria-current={activeIndex === index ? 'true' : undefined}
-            >
-              <span
-                className={`forge-gallery__card-art forge-gallery__card-art--${photo.composition}`}
-                style={{ '--art-start': photo.colors[0], '--art-end': photo.colors[1], '--art-accent': photo.colors[2] } as React.CSSProperties}
-                aria-hidden="true"
-              >
-                <span className="forge-gallery__card-ring" />
-                <span className="forge-gallery__card-line" />
-                <span className="forge-gallery__photo-slot">PHOTO SLOT {photo.id}</span>
-              </span>
-              <span className="forge-gallery__card-shade" aria-hidden="true" />
-              <span className="forge-gallery__card-index" aria-hidden="true">{photo.id}</span>
-              <span className="forge-gallery__card-caption">
-                <span>{photo.category}</span>
-                <strong>{photo.title}</strong>
-              </span>
-            </article>
-          ))}
-        </div>
+            <div key={PHOTOS[activeIndex].id} className="forge-gallery__mobile-caption" aria-live="polite">
+              <span className="forge-gallery__mobile-num">{PHOTOS[activeIndex].id}</span>
+              <div className="forge-gallery__mobile-text">
+                <span className="forge-gallery__mobile-cat">{PHOTOS[activeIndex].category}</span>
+                <span className="forge-gallery__mobile-sub">{PHOTOS[activeIndex].title}</span>
+              </div>
+            </div>
 
-        <div className="forge-gallery__footer">
-          <div
-            className="forge-gallery__progress"
-            role="progressbar"
-            aria-label="Gallery position"
-            aria-valuemin={1}
-            aria-valuemax={PHOTOS.length}
-            aria-valuenow={activeIndex + 1}
-          >
-            <span style={{ width: `${((activeIndex + 1) / PHOTOS.length) * 100}%` }} />
+            <ul className="forge-gallery__list" aria-label="Gallery chapters">
+              {PHOTOS.map((photo, index) => {
+                const isActive = activeIndex === index;
+                return (
+                  <li
+                    key={photo.id}
+                    className={`forge-gallery__list-item ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleSelectItem(index)}
+                  >
+                    <span className="forge-gallery__list-num">{photo.id}</span>
+                    <div className="forge-gallery__list-text">
+                      <span className="forge-gallery__list-cat">{photo.category}</span>
+                      {isActive && (
+                        <span className="forge-gallery__list-sub">{photo.title}</span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <p>SCROLL TO EXPLORE <i>·</i> PHOTO ARCHIVE</p>
+
+          {/* Right column: Falling stacked card deck */}
+          <div className="forge-gallery__right" aria-label="TiForge 1.0 photo stack">
+            <div className="forge-gallery__stack">
+              {PHOTOS.map((photo, index) => (
+                <article
+                  key={photo.id}
+                  ref={(el) => {
+                    cardRefs.current[index] = el;
+                  }}
+                  className={`forge-gallery__card ${activeIndex === index ? 'is-active' : ''}`}
+                  style={{
+                    zIndex: PHOTOS.length - index,
+                  }}
+                >
+                  <img
+                    src={photo.src}
+                    alt={`${photo.category} — ${photo.title}`}
+                    className="forge-gallery__card-img"
+                    loading="lazy"
+                  />
+                  <div className="forge-gallery__card-overlay">
+                    <span className="forge-gallery__card-badge">MOMENT {photo.id}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
-        <p className="forge-gallery__placeholder-note">COLOR BLOCKS MARK PHOTO SLOTS · TIFORGE 1.0 PHOTOS TO BE ADDED</p>
       </div>
-
     </section>
   );
 }

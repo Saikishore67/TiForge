@@ -89,3 +89,13 @@ section[id] {
     scroll-behavior: auto;
   }
 }
+
+.about-eyebrow,
+.problems-section__eyebrow,
+.event-timeline__eyebrow,
+.forge-gallery__eyebrow,
+.communities-section__eyebrow,
+.faq-section__eyebrow,
+.contact-section__topline .text-eyebrow {
+  display: none !important;
+}

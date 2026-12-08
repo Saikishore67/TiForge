@@ -1,20 +1,14 @@
 .problems-section {
   position: relative;
-  background-color: var(--color-black);
+  background:
+    radial-gradient(ellipse at 75% 35%, rgba(40, 123, 255, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--color-black-soft), var(--color-black));
   padding-block: clamp(64px, 7.5vw, 112px);
   overflow: hidden;
 }
 
 .problems-section__grid-lines {
-  position: absolute;
-  inset: 0;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter-x);
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .problems-section__grid-line {

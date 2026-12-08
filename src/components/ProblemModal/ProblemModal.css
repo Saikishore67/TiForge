@@ -64,9 +64,9 @@
   letter-spacing: 0.1em;
   color: var(--color-gold-light);
   padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(198, 164, 91, 0.35);
+  border: 1px solid rgba(66, 221, 245, 0.35);
   border-radius: var(--radius-sm);
-  background-color: rgba(198, 164, 91, 0.08);
+  background-color: rgba(66, 221, 245, 0.08);
 }
 
 .problem-modal__partner {

@@ -1,20 +1,14 @@
 .about-section {
   position: relative;
-  background-color: var(--color-black);
+  background:
+    radial-gradient(ellipse at 25% 30%, rgba(40, 123, 255, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--color-black), var(--color-black-soft));
   padding-block: clamp(64px, 7vw, 104px);
   overflow: hidden;
 }
 
 .about-section__grid-lines {
-  position: absolute;
-  inset: 0;
-  max-width: 1580px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 3.2vw, 48px);
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .about-section__grid-line {

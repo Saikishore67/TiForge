@@ -4,6 +4,7 @@ import { ProblemModal } from '@/components/ProblemModal/ProblemModal';
 import { PROBLEM_STATEMENTS, TRACKS } from '@/data/problemStatements';
 import { useSectionReveal } from '@/hooks/useSectionReveal';
 import type { Track } from '@/types';
+import { BlueprintWireframe } from '@/components/BlueprintWireframe/BlueprintWireframe';
 import './ProblemStatementsSection.css';
 
 export function ProblemStatementsSection() {
@@ -45,6 +46,7 @@ export function ProblemStatementsSection() {
       className="problems-section"
       aria-label="Problem Statements and Competition Tracks"
     >
+      <BlueprintWireframe variant="problems" />
       <div className="problems-section__grid-lines" aria-hidden="true">
         <span className="problems-section__grid-line" />
         <span className="problems-section__grid-line" />

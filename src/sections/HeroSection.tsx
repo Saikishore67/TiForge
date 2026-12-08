@@ -1,26 +1,39 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import logoPlaceholder from '@/assets/logo/logo-placeholder.svg';
+import { BlueprintHeroCanvas } from '@/components/BlueprintHeroCanvas/BlueprintHeroCanvas';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/Buttons/SecondaryButton';
+import { Preloader } from '@/components/Preloader/Preloader';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './HeroSection.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const EVENT_TARGET_MS = new Date('2027-01-30T09:00:00+05:30').getTime();
+
+function getTimeRemaining() {
+  const diff = Math.max(0, EVENT_TARGET_MS - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
 
 interface HeroSectionProps {
   introComplete: boolean;
   onRevealComplete?: () => void;
 }
 
-export function HeroSection({ introComplete, onRevealComplete }: HeroSectionProps) {
+export function HeroSection({
+  introComplete,
+  onRevealComplete,
+}: HeroSectionProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [countdown, setCountdown] = useState(getTimeRemaining);
+
   const heroRef = useRef<HTMLElement | null>(null);
-  const bgLayerRef = useRef<HTMLDivElement | null>(null);
-  const fgLayerRef = useRef<HTMLDivElement | null>(null);
-  const logoRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
   const onRevealCompleteRef = useRef(onRevealComplete);
 
@@ -28,159 +41,182 @@ export function HeroSection({ introComplete, onRevealComplete }: HeroSectionProp
     onRevealCompleteRef.current = onRevealComplete;
   }, [onRevealComplete]);
 
-  // Central logo reveal (large + transparent -> normal scale + full opacity) and staggered sub-lines
   useEffect(() => {
-    const heroEl = heroRef.current;
-    const logoEl = logoRef.current;
-    const revealItems = revealRefs.current.filter((el): el is HTMLDivElement => el !== null);
+    const timer = window.setInterval(() => {
+      setCountdown(getTimeRemaining());
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
-    if (!heroEl || !logoEl) return;
+  // Hero entrance animation
+  useEffect(() => {
+    const hero = heroRef.current;
+    const content = contentRef.current;
+    const items = revealRefs.current.filter(
+      (element): element is HTMLDivElement => element !== null
+    );
+
+    if (!hero || !content) return;
 
     if (prefersReducedMotion) {
-      gsap.set(logoEl, { scale: 1, opacity: 1, clearProps: 'transform' });
-      gsap.set(revealItems, { y: 0, opacity: 1, clearProps: 'transform' });
-      if (introComplete) {
-        onRevealCompleteRef.current?.();
-      }
+      gsap.set(items, { opacity: 1, y: 0 });
+      if (introComplete) onRevealCompleteRef.current?.();
       return;
     }
 
     if (!introComplete) {
-      gsap.set(logoEl, { scale: 1.24, opacity: 0.06 });
-      gsap.set(revealItems, { y: 18, opacity: 0 });
+      gsap.set(items, { opacity: 0, y: 24 });
       return;
     }
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        onComplete: () => {
-          onRevealCompleteRef.current?.();
-        },
+      gsap.to(items, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        onComplete: () => onRevealCompleteRef.current?.(),
       });
-
-      tl.fromTo(
-        logoEl,
-        { scale: 1.24, opacity: 0.06 },
-        { scale: 1, opacity: 1, duration: 1.15 }
-      ).fromTo(
-        revealItems,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.12 },
-        '-=0.55'
-      );
-    }, heroEl);
+    }, hero);
 
     return () => ctx.revert();
   }, [introComplete, prefersReducedMotion]);
 
-  // Desktop-only foreground / background parallax
+  // 360-degree pointer-reactive movement on the hero content block (desktop fine pointer only)
   useEffect(() => {
-    const heroEl = heroRef.current;
-    const bgEl = bgLayerRef.current;
-    const fgEl = fgLayerRef.current;
+    const hero = heroRef.current;
+    const content = contentRef.current;
 
-    if (!heroEl || !bgEl || !fgEl || prefersReducedMotion) return;
+    if (
+      !hero ||
+      !content ||
+      prefersReducedMotion ||
+      !window.matchMedia('(pointer: fine)').matches ||
+      window.innerWidth < 768
+    ) {
+      return;
+    }
 
-    const mm = gsap.matchMedia();
+    const xTo = gsap.quickTo(content, 'x', { duration: 0.5, ease: 'power3.out' });
+    const yTo = gsap.quickTo(content, 'y', { duration: 0.5, ease: 'power3.out' });
+    const rotXTo = gsap.quickTo(content, 'rotationX', { duration: 0.5, ease: 'power3.out' });
+    const rotYTo = gsap.quickTo(content, 'rotationY', { duration: 0.5, ease: 'power3.out' });
 
-    mm.add('(min-width: 768px)', () => {
-      gsap.to(bgEl, {
-        yPercent: 14,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroEl,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+    gsap.set(content, { transformPerspective: 900 });
 
-      gsap.to(fgEl, {
-        yPercent: -14,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroEl,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    });
+    const onMouseMove = (event: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
 
-    return () => mm.revert();
+      xTo(nx * 16);
+      yTo(ny * 12);
+      rotYTo(nx * 3.5);
+      rotXTo(-ny * 2.5);
+    };
+
+    const onMouseLeave = () => {
+      xTo(0);
+      yTo(0);
+      rotXTo(0);
+      rotYTo(0);
+    };
+
+    hero.addEventListener('mousemove', onMouseMove);
+    hero.addEventListener('mouseleave', onMouseLeave);
+
+    return () => {
+      hero.removeEventListener('mousemove', onMouseMove);
+      hero.removeEventListener('mouseleave', onMouseLeave);
+    };
   }, [prefersReducedMotion]);
 
-  const setRevealRef = (index: number) => (el: HTMLDivElement | null) => {
-    revealRefs.current[index] = el;
+  const setRevealRef = (index: number) => (element: HTMLDivElement | null) => {
+    revealRefs.current[index] = element;
   };
 
   return (
-    <section id="hero" ref={heroRef} className="hero" aria-label="TiForge 2.0 Hero">
-      {/* Parallax Background Layer (ready for supplied background artwork) */}
-      <div ref={bgLayerRef} className="hero__layer hero__layer--bg" aria-hidden="true" />
+    <section
+      id="hero"
+      ref={heroRef}
+      className="hero"
+      aria-label="TiForge 2.0"
+    >
+      <div className="container hero__container">
+        <div className="hero__split">
+          {/* Left: Massive TIFORGE lockup + details + CTAs */}
+          <div ref={contentRef} className="hero__content">
+            <div ref={setRevealRef(0)} className="hero__kicker">
+              AN INTERNATIONAL LEVEL HACKATHON
+            </div>
 
-      {/* Widely Spaced Vertical Engineering Grid Lines */}
-      <div className="hero__grid-lines" aria-hidden="true">
-        <span className="hero__grid-line" />
-        <span className="hero__grid-line" />
-        <span className="hero__grid-line" />
-        <span className="hero__grid-line" />
+            <div ref={setRevealRef(1)} className="hero__wordmark-wrap">
+              <h1 className="hero__wordmark">
+                TIFORGE<span className="hero__wordmark-ver">2.0</span>
+              </h1>
+            </div>
+
+            <div ref={setRevealRef(2)} className="hero__date">
+              30 — 31 JAN 2027
+            </div>
+
+            <div ref={setRevealRef(3)} className="hero__venue">
+              RAJALAKSHMI ENGINEERING COLLEGE, CHENNAI
+            </div>
+
+            <div ref={setRevealRef(4)} className="hero__tagline">
+              <span>IMAGINE.</span>{' '}
+              <span>ENGINEER.</span>{' '}
+              <span className="hero__tagline-accent">TRANSFORM.</span>
+            </div>
+
+            <div ref={setRevealRef(5)} className="hero__counter" aria-label="Event countdown">
+              <div className="hero__counter-item">
+                <span className="hero__counter-value">{String(countdown.days).padStart(2, '0')}</span>
+                <span className="hero__counter-label">DAYS</span>
+              </div>
+              <span className="hero__counter-sep" aria-hidden="true">:</span>
+              <div className="hero__counter-item">
+                <span className="hero__counter-value">{String(countdown.hours).padStart(2, '0')}</span>
+                <span className="hero__counter-label">HRS</span>
+              </div>
+              <span className="hero__counter-sep" aria-hidden="true">:</span>
+              <div className="hero__counter-item">
+                <span className="hero__counter-value">{String(countdown.minutes).padStart(2, '0')}</span>
+                <span className="hero__counter-label">MIN</span>
+              </div>
+              <span className="hero__counter-sep" aria-hidden="true">:</span>
+              <div className="hero__counter-item">
+                <span className="hero__counter-value">{String(countdown.seconds).padStart(2, '0')}</span>
+                <span className="hero__counter-label">SEC</span>
+              </div>
+            </div>
+
+            <div ref={setRevealRef(6)} className="hero__actions">
+              <PrimaryButton
+                label="Register Now"
+                href={SITE_CONFIG.registerUrl}
+                className="hero__primary-button"
+              />
+
+              <SecondaryButton
+                label="Explore Challenges"
+                href="#problem-statements"
+                showIcon
+                className="hero__secondary-button"
+              />
+            </div>
+          </div>
+
+          {/* Right: Live 3D Blueprint Wireframe */}
+          <div className="hero__wireframe-pane" aria-hidden="true">
+            <BlueprintHeroCanvas />
+          </div>
+        </div>
       </div>
 
-      {/* Parallax Foreground Layer (ready for supplied foreground artwork) */}
-      <div ref={fgLayerRef} className="hero__layer hero__layer--fg" aria-hidden="true">
-        <span className="hero__calibration-mark hero__calibration-mark--tl">SYS // 01-HERO</span>
-        <span className="hero__calibration-mark hero__calibration-mark--tr">EDITION // 2.0</span>
-        <span className="hero__crosshair hero__crosshair--tl" />
-        <span className="hero__crosshair hero__crosshair--br" />
-        <span className="hero__calibration-mark hero__calibration-mark--bl">REC // CHENNAI</span>
-        <span className="hero__calibration-mark hero__calibration-mark--br">30–31 JAN 2027</span>
-      </div>
-
-      {/* Central Logo & Hero Content */}
-      <div className="container hero__content">
-        <div ref={setRevealRef(0)} className="hero__eyebrow text-eyebrow">
-          <span className="hero__eyebrow-rule" aria-hidden="true" />
-          <span>{SITE_CONFIG.eyebrow}</span>
-          <span className="hero__eyebrow-rule" aria-hidden="true" />
-        </div>
-
-        <div ref={logoRef} className="hero__logo-stage">
-          <img
-            src={logoPlaceholder}
-            alt={`${SITE_CONFIG.eventName} official logo placeholder`}
-            className="hero__logo"
-            width={420}
-            height={126}
-          />
-        </div>
-
-        <div ref={setRevealRef(1)} className="hero__copy">
-          <h1 className="hero__theme">
-            <span className="hero__theme-accent">{SITE_CONFIG.themeTitle}</span> —{' '}
-            {SITE_CONFIG.themeSubtitle}
-          </h1>
-          <p className="hero__subline">
-            Bringing together innovators, engineers, and creators to solve real-world challenges.
-          </p>
-        </div>
-
-        <div ref={setRevealRef(2)} className="hero__meta-bar text-meta">
-          <span>
-            {SITE_CONFIG.dateLabel} · {SITE_CONFIG.venueLabel}
-          </span>
-        </div>
-
-        <div ref={setRevealRef(3)} className="hero__actions">
-          <PrimaryButton label="Register Now" href={SITE_CONFIG.registerUrl} />
-          <SecondaryButton
-            label="Explore Challenges"
-            href="#problem-statements"
-            showIcon
-          />
-        </div>
-      </div>
+      <Preloader />
     </section>
   );
 }

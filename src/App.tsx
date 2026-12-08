@@ -1,11 +1,8 @@
-import { useRef, useState } from 'react';
-import { StickyCountdownStrip } from '@/components/Countdown/StickyCountdownStrip';
-import { Footer } from '@/components/Footer/Footer';
+import { useState } from 'react';
+import { BlueprintEffects } from '@/components/BlueprintEffects/BlueprintEffects';
 import { Navbar } from '@/components/Navbar/Navbar';
-import { Preloader } from '@/components/Preloader/Preloader';
-import { TapeDivider } from '@/components/TapeDivider/TapeDivider';
 import { AboutSection } from '@/sections/AboutSection';
-import { CountdownSection } from '@/sections/CountdownSection';
+import { CommunitiesSection } from '@/sections/CommunitiesSection/CommunitiesSection';
 import { EventTimelineSection } from '@/sections/EventTimelineSection';
 import { ContactSection } from '@/sections/ContactSection/ContactSection';
 import { FAQSection } from '@/sections/FAQSection/FAQSection';
@@ -15,24 +12,18 @@ import { ProblemStatementsSection } from '@/sections/ProblemStatementsSection';
 import './App.css';
 
 function App() {
-  const [introComplete, setIntroComplete] = useState(false);
-  const [heroRevealed, setHeroRevealed] = useState(false);
-  const countdownSectionRef = useRef<HTMLElement | null>(null);
+  const [, setHeroRevealed] = useState(false);
 
   return (
     <div className="app-shell">
-      {!introComplete && <Preloader onComplete={() => setIntroComplete(true)} />}
-
+      <BlueprintEffects />
       <Navbar />
-      <StickyCountdownStrip countdownSectionRef={countdownSectionRef} />
 
       <main>
         <HeroSection
-          introComplete={introComplete}
+          introComplete={true}
           onRevealComplete={() => setHeroRevealed(true)}
         />
-        <TapeDivider visible={heroRevealed} />
-        <CountdownSection ref={countdownSectionRef} />
         <AboutSection />
         <ProblemStatementsSection />
 
@@ -40,11 +31,11 @@ function App() {
 
         <GallerySection />
 
+        <CommunitiesSection />
+
         <FAQSection />
         <ContactSection />
       </main>
-
-      <Footer />
     </div>
   );
 }
