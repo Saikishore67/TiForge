@@ -1,14 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
-import { BlueprintHeroCanvas } from '@/components/BlueprintHeroCanvas/BlueprintHeroCanvas';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/Buttons/SecondaryButton';
-import { Preloader } from '@/components/Preloader/Preloader';
+import Counter from '@/components/Counter/Counter';
+import Galaxy from '@/components/Galaxy/Galaxy';
+import TechText from '@/components/TechText/TechText';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './HeroSection.css';
 
 const EVENT_TARGET_MS = new Date('2027-01-30T09:00:00+05:30').getTime();
+const COUNTDOWN_DIGIT_STYLE: CSSProperties = {
+  boxSizing: 'border-box',
+  minWidth: '0.72em',
+  padding: '0.06em 0.12em',
+  border: '1px solid rgba(240, 238, 232, 0.14)',
+  borderRadius: 'var(--countdown-radius)',
+  background: 'rgba(48, 45, 57, 0.92)',
+  boxShadow: 'inset 0 1px 0 rgba(240, 238, 232, 0.05)',
+};
 
 function getTimeRemaining() {
   const diff = Math.max(0, EVENT_TARGET_MS - Date.now());
@@ -143,6 +153,28 @@ export function HeroSection({
       className="hero"
       aria-label="TiForge 2.0"
     >
+      <Galaxy
+        className="hero__galaxy"
+        density={0.55}
+        glowIntensity={0.2}
+        flareIntensity={1}
+        starSpeed={0.5}
+        mouseRepulsion
+        clickWarp
+        starColors={[]}
+        hueShift={140}
+        saturation={0}
+        starSize={1}
+        twinkleIntensity={0.3}
+        speed={1}
+        rotationSpeed={0.1}
+        layers={4}
+        direction="forward"
+        repulsionStrength={2}
+        mouseInteraction
+        intro
+        lightMode={false}
+      />
       <div className="container hero__container">
         <div className="hero__split">
           {/* Left: Massive TIFORGE lockup + details + CTAs */}
@@ -152,8 +184,35 @@ export function HeroSection({
             </div>
 
             <div ref={setRevealRef(1)} className="hero__wordmark-wrap">
-              <h1 className="hero__wordmark">
-                TIFORGE<span className="hero__wordmark-ver">2.0</span>
+              <h1 className="hero__wordmark" aria-label="TiForge 2.0">
+                <TechText
+                  text="TIFORGE 2.0"
+                  fontWeight={600}
+                  fontSize={150}
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={15}
+                  intro="none"
+                  introDuration={2}
+                  clickKick
+                  guides={false}
+                  fontFamily="'Space Grotesk', system-ui, sans-serif"
+                  letterSpacing={-0.05}
+                  accentColor="#FF6333"
+                  reach={200}
+                  softness={0.7}
+                  lineStyle="dashed"
+                  strokeWidth={1.5}
+                  speed={1}
+                  bounce={0.4}
+                  selection
+                  labels
+                  color="currentColor"
+                  align="center"
+                  draggable
+                  sweep
+                />
               </h1>
             </div>
 
@@ -172,24 +231,27 @@ export function HeroSection({
             </div>
 
             <div ref={setRevealRef(5)} className="hero__counter" aria-label="Event countdown">
-              <div className="hero__counter-item">
-                <span className="hero__counter-value">{String(countdown.days).padStart(2, '0')}</span>
-                <span className="hero__counter-label">DAYS</span>
-              </div>
-              <span className="hero__counter-sep" aria-hidden="true">:</span>
-              <div className="hero__counter-item">
-                <span className="hero__counter-value">{String(countdown.hours).padStart(2, '0')}</span>
-                <span className="hero__counter-label">HRS</span>
-              </div>
-              <span className="hero__counter-sep" aria-hidden="true">:</span>
-              <div className="hero__counter-item">
-                <span className="hero__counter-value">{String(countdown.minutes).padStart(2, '0')}</span>
-                <span className="hero__counter-label">MIN</span>
-              </div>
-              <span className="hero__counter-sep" aria-hidden="true">:</span>
-              <div className="hero__counter-item">
-                <span className="hero__counter-value">{String(countdown.seconds).padStart(2, '0')}</span>
-                <span className="hero__counter-label">SEC</span>
+              <p className="hero__counter-heading"></p>
+              <div className="hero__counter-time">
+                <div className="hero__counter-item">
+                  <Counter className="hero__counter-value" value={countdown.days} fontSize="clamp(2rem, 4.3vw, 4.25rem)" fontWeight={700} textColor="#ff9b62" direction="auto" duration={0.7} bounce={0.2} stagger={0.04} fade={0.3} gap={8} decimals={0} minDigits={2} motionBlur intro tabular digitStyle={COUNTDOWN_DIGIT_STYLE} />
+                  <span className="hero__counter-label">DAYS</span>
+                </div>
+                <span className="hero__counter-sep" aria-hidden="true">:</span>
+                <div className="hero__counter-item">
+                  <Counter className="hero__counter-value" value={countdown.hours} fontSize="clamp(2rem, 4.3vw, 4.25rem)" fontWeight={700} textColor="#ff9b62" direction="auto" duration={0.7} bounce={0.2} stagger={0.04} fade={0.3} gap={8} decimals={0} minDigits={2} motionBlur intro tabular digitStyle={COUNTDOWN_DIGIT_STYLE} />
+                  <span className="hero__counter-label">HOURS</span>
+                </div>
+                <span className="hero__counter-sep" aria-hidden="true">:</span>
+                <div className="hero__counter-item">
+                  <Counter className="hero__counter-value" value={countdown.minutes} fontSize="clamp(2rem, 4.3vw, 4.25rem)" fontWeight={700} textColor="#ff9b62" direction="auto" duration={0.7} bounce={0.2} stagger={0.04} fade={0.3} gap={8} decimals={0} minDigits={2} motionBlur intro tabular digitStyle={COUNTDOWN_DIGIT_STYLE} />
+                  <span className="hero__counter-label">MINUTES</span>
+                </div>
+                <span className="hero__counter-sep" aria-hidden="true">:</span>
+                <div className="hero__counter-item">
+                  <Counter className="hero__counter-value" value={countdown.seconds} fontSize="clamp(2rem, 4.3vw, 4.25rem)" fontWeight={700} textColor="#ff9b62" direction="auto" duration={0.7} bounce={0.2} stagger={0.04} fade={0.3} gap={8} decimals={0} minDigits={2} motionBlur intro tabular digitStyle={COUNTDOWN_DIGIT_STYLE} />
+                  <span className="hero__counter-label">SECONDS</span>
+                </div>
               </div>
             </div>
 
@@ -209,14 +271,9 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right: Live 3D Blueprint Wireframe */}
-          <div className="hero__wireframe-pane" aria-hidden="true">
-            <BlueprintHeroCanvas />
-          </div>
         </div>
       </div>
 
-      <Preloader />
     </section>
   );
 }

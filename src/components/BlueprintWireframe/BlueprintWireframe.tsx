@@ -76,10 +76,6 @@ export function BlueprintWireframe({ variant = 'about' }: BlueprintWireframeProp
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      {/* Horizon & perspective base lines */}
-      <line className="bp-stroke bp-stroke--subtle" x1="0" y1="680" x2="1440" y2="680" />
-      <line className="bp-stroke bp-stroke--subtle" x1="0" y1="160" x2="1440" y2="160" />
-
       {/* Main architectural tower / truss frame */}
       <path
         className="bp-stroke bp-stroke--primary"

@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import logoPlaceholder from '@/assets/logo/logo-placeholder.svg';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
+import GooeyNav from '@/components/GooeyNav/GooeyNav';
 import { NAV_LINKS, SITE_CONFIG } from '@/data/siteConfig';
 import './Navbar.css';
+
+const gooeyNavItems = [
+  { label: 'Home', href: '#hero' },
+  ...NAV_LINKS.map((link) => ({ label: link.label, href: link.href })),
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,7 +26,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((link) => link.id);
+    const sectionIds = ['hero', ...NAV_LINKS.map((link) => link.id)];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -71,32 +76,34 @@ export function Navbar() {
             onClick={handleNavClick}
           >
             <img
-              src={logoPlaceholder}
-              alt={`${SITE_CONFIG.eventName} logo placeholder`}
+              src="/assets/tiforge-logo.png"
+              alt="TiForge 2.0"
               className="navbar__logo"
-              width={94}
-              height={28}
+              width={190}
+              height={190}
             />
           </a>
 
-          <nav aria-label="Primary navigation">
-            <ul className="navbar__links">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
-                      aria-current={isActive ? 'location' : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <div className="navbar__desktop-nav">
+            <GooeyNav
+              items={gooeyNavItems}
+              activeIndex={Math.max(0, NAV_LINKS.findIndex((link) => link.id === activeSection) + 1)}
+              onChange={(_, item) => setActiveSection(item.href?.slice(1) ?? '')}
+              theme="dark"
+              color="#FF6333"
+              activeTextColor="#090B0E"
+              size="md"
+              frame={false}
+              particleCount={15}
+              spread={56}
+              animationTime={600}
+              timeVariance={300}
+              gooeyness={0.5}
+              wobble={0.5}
+              hoverEffect
+              className="navbar__gooey-nav"
+            />
+          </div>
 
           <div className="navbar__actions">
             <PrimaryButton

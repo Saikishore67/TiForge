@@ -1,58 +1,14 @@
 .forge-gallery {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  padding-block: clamp(72px, 8vw, 112px);
+  min-height: 100svh;
+  overflow: hidden;
+  padding-block: clamp(64px, 7vw, 96px);
   color: var(--color-white);
-  background:
-    radial-gradient(ellipse at 72% 52%, rgba(40, 123, 255, 0.14), transparent 48%),
-    linear-gradient(180deg, var(--color-black-soft), var(--color-black) 78%);
-}
-
-.forge-gallery::before,
-.forge-gallery::after {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  content: '';
-  background: linear-gradient(90deg, transparent, rgba(66, 221, 245, 0.24), transparent);
-}
-.forge-gallery::before { top: 0; }
-.forge-gallery::after { bottom: 0; }
-.forge-gallery__dial {
-  position: absolute;
-  top: 50%;
-  right: -6%;
-  width: min(76vw, 760px);
-  height: min(76vw, 760px);
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.7;
-}
-
-.forge-gallery__dial circle {
-  stroke: #42ddf5;
-  stroke-opacity: 0.28;
-  stroke-width: 1.4;
-  filter: drop-shadow(0 0 4px rgba(66, 221, 245, 0.2));
-}
-
-.forge-gallery__dial line {
-  stroke: #42ddf5;
-  stroke-opacity: 0.45;
-  stroke-width: 1.5;
-}
-
-.forge-gallery__dial--left {
-  right: auto;
-  left: -12%;
-  opacity: 0.6;
+  background: var(--color-black);
 }
 
 .forge-gallery__container {
@@ -64,17 +20,15 @@
 }
 
 .forge-gallery__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(2rem, 4vw, 4.5rem);
-  align-items: center;
-}
-
-/* Left Column */
-.forge-gallery__left {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.75rem, 3.5vh, 2.75rem);
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.75rem);
+}
+
+.forge-gallery__header {
+  width: min(100%, 900px);
+  text-align: center;
 }
 
 .forge-gallery__eyebrow {
@@ -83,6 +37,7 @@
   font: 500 11px/1.4 var(--font-mono);
   letter-spacing: 0.16em;
 }
+
 .forge-gallery__eyebrow span { color: var(--color-grey-dark); }
 
 .forge-gallery__heading {
@@ -90,232 +45,147 @@
   font: 700 clamp(2.2rem, 4.4vw, 4.2rem)/0.95 var(--font-display);
   letter-spacing: -0.055em;
 }
+
 .forge-gallery__heading em {
   color: var(--color-gold);
   font-style: normal;
 }
 
-.forge-gallery__progress-wrap {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.forge-gallery__progress-count {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  color: var(--color-grey-dark);
-  flex-shrink: 0;
-}
-
-.forge-gallery__progress-count strong {
-  color: var(--color-gold);
-  font-weight: 600;
-}
-
-.forge-gallery__progress-track {
-  flex: 1;
-  height: 2px;
-  background: rgba(156, 199, 230, 0.16);
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.forge-gallery__progress-fill {
+.forge-gallery__carousel {
   width: 100%;
   height: 100%;
-  transform: scaleX(0.125);
-  transform-origin: left center;
-  background: linear-gradient(90deg, #287bff, #42ddf5);
-  box-shadow: 0 0 10px rgba(66, 221, 245, 0.65);
 }
 
-.forge-gallery__list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.forge-gallery__list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(156, 199, 230, 0.14);
-  cursor: pointer;
-  transition: border-color 240ms ease, opacity 240ms ease;
-  opacity: 0.45;
-}
-
-.forge-gallery__list-item.is-active {
-  opacity: 1;
-  border-bottom-color: var(--color-gold);
-}
-
-.forge-gallery__list-num {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: var(--color-gold);
-  padding-top: 0.25rem;
-}
-
-.forge-gallery__list-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.forge-gallery__list-cat {
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-white);
-}
-
-.forge-gallery__list-sub {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgba(225, 239, 251, 0.68);
-}
-
-/* Right Column: Stacked Falling Cards */
-.forge-gallery__right {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.forge-gallery__stack {
+.forge-gallery__carousel-shell {
   position: relative;
-  width: min(100%, 820px);
-  aspect-ratio: 16 / 10;
-}
-
-.forge-gallery__card {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(156, 199, 230, 0.24);
-  background: var(--color-graphite);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  will-change: transform, opacity;
-  transform-origin: center bottom;
-}
-
-.forge-gallery__card.is-active {
-  border-color: rgba(66, 221, 245, 0.75);
-  box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.65),
-    0 0 32px rgba(66, 221, 245, 0.18);
-}
-
-.forge-gallery__card-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  height: clamp(580px, 67vh, 780px);
 }
 
-.forge-gallery__card-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 1.5rem;
-  background: linear-gradient(180deg, transparent 55%, rgba(7, 17, 31, 0.82) 100%);
-}
-
-.forge-gallery__card-badge {
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(156, 199, 230, 0.28);
-  background: rgba(11, 27, 48, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
-  color: var(--color-white);
-}
-
-.forge-gallery__mobile-caption {
-  display: none;
-}
-
-@keyframes galleryCaptionIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+.forge-gallery__mobile-carousel { display: none; }
 
 @media (max-width: 767px) {
-  .forge-gallery {
-    padding-block: 64px;
-  }
-
-  .forge-gallery__dial--left {
-    display: none;
-  }
-
-  .forge-gallery__layout {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .forge-gallery__list {
-    display: none;
-  }
-
-  .forge-gallery__mobile-caption {
+  .forge-gallery { padding-block: 64px; }
+  .forge-gallery__layout { gap: 1.5rem; }
+  .forge-gallery__heading { font-size: clamp(2rem, 9vw, 3rem); }
+  .forge-gallery__mobile-carousel {
     display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--color-gold);
-    animation: galleryCaptionIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    gap: 14px;
+    width: calc(100% + 20px);
+    margin-right: -20px;
+    padding: 2px 20px 14px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .forge-gallery__mobile-carousel::-webkit-scrollbar { display: none; }
+  .forge-gallery__mobile-card {
+    position: relative;
+    flex: 0 0 min(88%, 440px);
+    height: clamp(280px, 70vw, 360px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-graphite);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: zoom-in;
+    scroll-snap-align: start;
   }
 
-  .forge-gallery__mobile-num {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    color: var(--color-gold);
-    padding-top: 0.2rem;
+  .forge-gallery__mobile-card:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
   }
-
-  .forge-gallery__mobile-text {
+  .forge-gallery__mobile-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .forge-gallery__mobile-caption {
+    position: absolute;
+    inset: auto 0 0;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 6px;
+    padding: 42px 18px 18px;
+    background: linear-gradient(180deg, transparent, rgba(9, 11, 14, 0.9));
   }
-
-  .forge-gallery__mobile-cat {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 600;
+  .forge-gallery__mobile-category {
+    color: var(--color-gold-light);
+    font: 500 0.68rem/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+  .forge-gallery__mobile-title {
     color: var(--color-white);
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
+  .forge-gallery__carousel-shell { display: none; }
+}
 
-  .forge-gallery__mobile-sub {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: rgba(225, 239, 251, 0.72);
-  }
+.forge-gallery__lightbox {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(9, 11, 14, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
 
-  .forge-gallery__stack {
-    width: 100%;
-  }
+.forge-gallery__lightbox-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-graphite);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.forge-gallery__lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 1400px);
+  max-height: 100%;
+  margin: 0;
+}
+
+.forge-gallery__lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.forge-gallery__lightbox-content figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-white);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .forge-gallery__lightbox { display: none; }
 }

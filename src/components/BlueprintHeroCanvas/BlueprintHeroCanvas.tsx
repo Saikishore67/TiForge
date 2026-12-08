@@ -111,13 +111,13 @@ export function BlueprintHeroCanvas() {
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
         if (isInner) {
-          ctx.strokeStyle = 'rgba(66, 221, 245, 0.72)';
+          ctx.strokeStyle = 'rgba(255, 99, 51, 0.72)';
           ctx.lineWidth = 1.5;
         } else if (isConnector) {
-          ctx.strokeStyle = 'rgba(40, 123, 255, 0.48)';
+          ctx.strokeStyle = 'rgba(255, 99, 51, 0.48)';
           ctx.lineWidth = 1;
         } else {
-          ctx.strokeStyle = 'rgba(66, 221, 245, 0.35)';
+          ctx.strokeStyle = 'rgba(255, 99, 51, 0.35)';
           ctx.lineWidth = 1.3;
         }
         ctx.stroke();
@@ -127,7 +127,7 @@ export function BlueprintHeroCanvas() {
       projected.forEach((p, idx) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, idx >= 8 ? 2.5 : 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = idx >= 8 ? '#42ddf5' : '#edf6ff';
+        ctx.fillStyle = idx >= 8 ? '#FF6333' : '#F0EEE8';
         ctx.fill();
       });
 

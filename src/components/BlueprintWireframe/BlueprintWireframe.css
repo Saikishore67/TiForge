@@ -9,12 +9,12 @@
 }
 
 .bp-stroke--primary {
-  stroke: rgba(66, 221, 245, 0.24);
+  stroke: rgba(255, 99, 51, 0.24);
   stroke-width: 1.4;
 }
 
 .bp-stroke--accent {
-  stroke: rgba(40, 123, 255, 0.32);
+  stroke: rgba(255, 99, 51, 0.32);
   stroke-width: 1.2;
 }
 
@@ -24,6 +24,6 @@
 }
 
 .bp-node {
-  fill: #42ddf5;
-  filter: drop-shadow(0 0 6px rgba(66, 221, 245, 0.8));
+  fill: #FF6333;
+  filter: drop-shadow(0 0 6px rgba(255, 99, 51, 0.8));
 }

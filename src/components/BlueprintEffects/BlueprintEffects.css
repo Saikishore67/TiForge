@@ -14,8 +14,8 @@
   height: 100%;
   transform: scaleX(0);
   transform-origin: left center;
-  background: linear-gradient(90deg, #287bff, #42ddf5);
-  box-shadow: 0 0 12px rgba(66, 221, 245, 0.75);
+  background: linear-gradient(90deg, #FF6333, #FF6333);
+  box-shadow: 0 0 12px rgba(255, 99, 51, 0.75);
   will-change: transform;
 }
 
@@ -33,8 +33,8 @@
   opacity: 0;
   background: radial-gradient(
     circle,
-    rgba(40, 123, 255, 0.1) 0%,
-    rgba(66, 221, 245, 0.04) 40%,
+    rgba(255, 99, 51, 0.1) 0%,
+    rgba(255, 99, 51, 0.04) 40%,
     transparent 70%
   );
   transition: opacity 350ms ease;

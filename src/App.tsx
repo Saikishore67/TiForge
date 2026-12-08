@@ -9,33 +9,37 @@ import { FAQSection } from '@/sections/FAQSection/FAQSection';
 import { GallerySection } from '@/sections/GallerySection/GallerySection';
 import { HeroSection } from '@/sections/HeroSection';
 import { ProblemStatementsSection } from '@/sections/ProblemStatementsSection';
+import { Preloader } from '@/components/Preloader/Preloader';
 import './App.css';
 
 function App() {
-  const [, setHeroRevealed] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   return (
     <div className="app-shell">
-      <BlueprintEffects />
-      <Navbar />
-
-      <main>
-        <HeroSection
-          introComplete={true}
-          onRevealComplete={() => setHeroRevealed(true)}
+      {hasEntered && (
+        <>
+          <BlueprintEffects />
+          <Navbar />
+          <main>
+            <HeroSection introComplete />
+            <AboutSection />
+            <ProblemStatementsSection />
+            <EventTimelineSection />
+            <GallerySection />
+            <CommunitiesSection />
+            <FAQSection />
+            <ContactSection />
+          </main>
+        </>
+      )}
+      {showPreloader && (
+        <Preloader
+          onEnter={() => setHasEntered(true)}
+          onComplete={() => setShowPreloader(false)}
         />
-        <AboutSection />
-        <ProblemStatementsSection />
-
-        <EventTimelineSection />
-
-        <GallerySection />
-
-        <CommunitiesSection />
-
-        <FAQSection />
-        <ContactSection />
-      </main>
+      )}
     </div>
   );
 }

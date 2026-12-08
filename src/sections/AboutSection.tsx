@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
@@ -9,78 +9,26 @@ import './AboutSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface FolderFrameProps {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  slotClassName: string;
-  frameClassName: string;
-  innerRef: (el: HTMLElement | null) => void;
-}
-
-function buildFolderPath(w: number, h: number): string {
-  const tabW = Math.round(w * 0.34);
-  const tabH = 14;
-  const slope = 16;
-  const r = 10;
-
-  return [
-    `M 0,${r}`,
-    `Q 0,0 ${r},0`,
-    `L ${tabW},0`,
-    `L ${tabW + slope},${tabH}`,
-    `L ${w - r},${tabH}`,
-    `Q ${w},${tabH} ${w},${tabH + r}`,
-    `L ${w},${h - r}`,
-    `Q ${w},${h} ${w - r},${h}`,
-    `L ${r},${h}`,
-    `Q 0,${h} 0,${h - r}`,
-    'Z',
-  ].join(' ');
-}
-
-function FolderFrame({
-  src,
-  alt,
-  width,
-  height,
-  slotClassName,
-  frameClassName,
-  innerRef,
-}: FolderFrameProps) {
-  const clipId = useId();
-  const path = buildFolderPath(width, height);
-
-  return (
-    <div ref={innerRef} className={slotClassName}>
-      <figure className={`folder-frame ${frameClassName}`}>
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          className="folder-frame__svg"
-          role="img"
-          aria-label={alt}
-        >
-          <defs>
-            <clipPath id={clipId}>
-              <path d={path} />
-            </clipPath>
-          </defs>
-          <image
-            href={src}
-            x={0}
-            y={0}
-            width={width}
-            height={height}
-            preserveAspectRatio="xMidYMid slice"
-            clipPath={`url(#${clipId})`}
-          />
-          <path d={path} className="folder-frame__outline" />
-        </svg>
-      </figure>
-    </div>
-  );
-}
+const ABOUT_PHOTOS = [
+  {
+    src: '/assets/about/left.jpg',
+    alt: 'TiForge 1.0 event photograph',
+    title: 'The people',
+    subtitle: 'Teams collaborating',
+  },
+  {
+    src: '/assets/about/right.jpg',
+    alt: 'TiForge 1.0 event photograph',
+    title: 'The build',
+    subtitle: 'Working together',
+  },
+  {
+    src: '/assets/about/center.jpg',
+    alt: 'TiForge 1.0 event photograph',
+    title: 'The moments',
+    subtitle: 'Built together',
+  },
+];
 
 export function AboutSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -94,7 +42,7 @@ export function AboutSection() {
   };
 
   // Sequential 3-stage scroll choreography:
-  // 1) "What is TiForge?" heading -> 2) Written content & CTAs -> 3) Three folder images
+  // 1) "What is TiForge?" heading -> 2) Written content & CTAs -> 3) Event carousel
   useEffect(() => {
     const sectionEl = sectionRef.current;
     const headerEl = headerRef.current;
@@ -187,37 +135,15 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right Column: Three overlapping folder-shaped TiForge 1.0 frames */}
-          <div className="about-visuals">
-            <FolderFrame
-              src="/assets/about/left.jpg"
-              alt="TiForge 1.0 supporting photograph placeholder 1"
-              width={300}
-              height={340}
-              slotClassName="folder-slot--left"
-              frameClassName="folder-frame--left"
-              innerRef={setVisualRef(0)}
-            />
-
-            <FolderFrame
-              src="/assets/about/right.jpg"
-              alt="TiForge 1.0 supporting photograph placeholder 2"
-              width={340}
-              height={280}
-              slotClassName="folder-slot--right"
-              frameClassName="folder-frame--right"
-              innerRef={setVisualRef(1)}
-            />
-
-            <FolderFrame
-              src="/assets/about/center.jpg"
-              alt="TiForge 1.0 main event photograph placeholder"
-              width={480}
-              height={300}
-              slotClassName="folder-slot--front"
-              frameClassName="folder-frame--front"
-              innerRef={setVisualRef(2)}
-            />
+          {/* Right column: overlapping TiForge 1.0 photo cards */}
+          <div ref={setVisualRef(0)} className="about-visuals">
+            <div className="about-photo-stack">
+              {ABOUT_PHOTOS.map((photo, index) => (
+                <figure className={`about-photo-card about-photo-card--${index + 1}`} key={photo.src}>
+                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </div>

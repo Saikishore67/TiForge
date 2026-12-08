@@ -1,145 +1,142 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import gsap from 'gsap';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './Preloader.css';
 
-export function Preloader() {
+interface PreloaderProps {
+  onEnter: () => void;
+  onComplete: () => void;
+}
+
+const PRELOAD_IMAGES = [
+  '/assets/tiforge-logo.png',
+  '/assets/hero/architecture.webp',
+  '/assets/about/left.jpg',
+  '/assets/about/right.jpg',
+  '/assets/about/center.jpg',
+  ...Array.from({ length: 8 }, (_, index) => `/assets/gallery/${String(index + 1).padStart(2, '0')}.jpg`),
+];
+
+export function Preloader({ onEnter, onComplete }: PreloaderProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [isReady, setIsReady] = useState(false);
+  const [loadProgress, setLoadProgress] = useState(0);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const enteredRef = useRef(false);
 
-  const glassRef = useRef<HTMLDivElement | null>(null);
-  const hasCompletedRef = useRef(false);
-  const dismissFnRef = useRef<(() => void) | null>(null);
-
-  useLayoutEffect(() => {
-    if (prefersReducedMotion || hasCompletedRef.current) return;
-    document.documentElement.classList.add('preloader-active');
-  }, [prefersReducedMotion]);
-
-  // Dissolve the glass layer using wheel/touch input without moving the page scrollbar.
   useEffect(() => {
-    const glass = glassRef.current;
-    if (!glass || prefersReducedMotion || hasCompletedRef.current) return;
-
     const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.classList.add('preloader-active');
     document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.classList.remove('preloader-active');
+      document.documentElement.style.overflow = previousOverflow;
+    };
+  }, []);
 
-    let progress = 0;
+  useEffect(() => {
+    let cancelled = false;
+    const startedAt = performance.now();
+    const minimumLoadingMs = 1500;
+    const progressTimer = window.setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      setLoadProgress(Math.min(94, Math.floor((elapsed / minimumLoadingMs) * 94)));
+    }, 40);
+
+    const imageLoads = PRELOAD_IMAGES.map((src) => new Promise<void>((resolve) => {
+      const image = new Image();
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        resolve();
+      };
+      image.onload = finish;
+      image.onerror = finish;
+      image.src = src;
+      if (image.complete) finish();
+    }));
+
+    const fontsReady = (document.fonts?.ready ?? Promise.resolve()).then(() => undefined);
+    const minimumDisplay = new Promise<void>((resolve) => window.setTimeout(resolve, minimumLoadingMs));
+
+    Promise.all([...imageLoads, fontsReady, minimumDisplay]).then(() => {
+      if (cancelled) return;
+      window.clearInterval(progressTimer);
+      setLoadProgress(100);
+      setIsReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(progressTimer);
+    };
+  }, []);
+
+  const handleEnter = () => {
+    if (!isReady || enteredRef.current) return;
+    enteredRef.current = true;
+    const overlay = overlayRef.current;
+    document.documentElement.classList.remove('preloader-active');
+    onEnter();
+    if (!overlay || prefersReducedMotion) {
+      onComplete();
+      return;
+    }
+
+    gsap.to(overlay, {
+      opacity: 0,
+      scale: 1.015,
+      duration: 1.05,
+      ease: 'power3.inOut',
+      onComplete,
+    });
+  };
+
+  useEffect(() => {
+    if (!isReady) return;
     let touchStartY = 0;
 
-    const applyProgress = (next: number) => {
-      progress = Math.max(0, Math.min(1, next));
-      const remaining = 1 - progress;
-
-      gsap.to(glass, {
-        opacity: remaining,
-        backdropFilter: `blur(${18 * remaining}px) saturate(${1 + 0.45 * remaining})`,
-        webkitBackdropFilter: `blur(${18 * remaining}px) saturate(${1 + 0.45 * remaining})`,
-        backgroundColor: `rgba(7, 17, 31, ${0.48 * remaining})`,
-        duration: 0.25,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-
-      if (progress >= 0.995 && !hasCompletedRef.current) {
-        hasCompletedRef.current = true;
-        document.documentElement.classList.remove('preloader-active');
-        document.documentElement.style.overflow = previousOverflow;
-
-        gsap.set(glass, {
-          opacity: 0,
-          visibility: 'hidden',
-          pointerEvents: 'none',
-        });
-
-        cleanup();
-      }
-    };
-
     const onWheel = (event: WheelEvent) => {
-      if (hasCompletedRef.current) return;
       event.preventDefault();
-      if (event.deltaY > 0) {
-        applyProgress(progress + event.deltaY / 500);
-      }
+      if (event.deltaY > 0) handleEnter();
     };
-
     const onTouchStart = (event: TouchEvent) => {
       touchStartY = event.touches[0]?.clientY ?? 0;
     };
-
     const onTouchMove = (event: TouchEvent) => {
-      if (hasCompletedRef.current) return;
       event.preventDefault();
       const currentY = event.touches[0]?.clientY ?? touchStartY;
       const deltaY = touchStartY - currentY;
       touchStartY = currentY;
-      if (deltaY > 0) {
-        applyProgress(progress + deltaY / 300);
-      }
+      if (deltaY > 3) handleEnter();
     };
-
     const onKeyDown = (event: KeyboardEvent) => {
-      if (hasCompletedRef.current) return;
-      if (
-        event.key === 'ArrowDown' ||
-        event.key === 'PageDown' ||
-        event.key === ' '
-      ) {
+      if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') {
         event.preventDefault();
-        applyProgress(progress + 0.35);
+        handleEnter();
       }
-    };
-
-    const cleanup = () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-
-    dismissFnRef.current = () => {
-      if (hasCompletedRef.current) return;
-      hasCompletedRef.current = true;
-      cleanup();
-
-      gsap.to(glass, {
-        opacity: 0,
-        backdropFilter: 'blur(0px) saturate(100%)',
-        webkitBackdropFilter: 'blur(0px) saturate(100%)',
-        backgroundColor: 'rgba(7, 17, 31, 0)',
-        duration: 0.65,
-        ease: 'power2.out',
-        onComplete: () => {
-          document.documentElement.classList.remove('preloader-active');
-          document.documentElement.style.overflow = previousOverflow;
-          gsap.set(glass, {
-            visibility: 'hidden',
-            pointerEvents: 'none',
-          });
-        },
-      });
     };
 
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('keydown', onKeyDown);
-
     return () => {
-      cleanup();
-      document.documentElement.classList.remove('preloader-active');
-      document.documentElement.style.overflow = previousOverflow;
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [prefersReducedMotion]);
-
-  if (prefersReducedMotion) return null;
+  }, [isReady, prefersReducedMotion, onEnter, onComplete]);
 
   return (
     <div
-      ref={glassRef}
-      className="preloader preloader--unlocked"
+      ref={overlayRef}
+      className="preloader"
       aria-label="TiForge 2.0 introduction"
+      aria-busy={!isReady}
     >
       <div className="preloader__grid" aria-hidden="true">
         <span />
@@ -147,7 +144,6 @@ export function Preloader() {
         <span />
         <span />
       </div>
-
       <div className="preloader__glow preloader__glow--one" aria-hidden="true" />
       <div className="preloader__glow preloader__glow--two" aria-hidden="true" />
 
@@ -167,14 +163,33 @@ export function Preloader() {
           It's engineered.
         </p>
 
+        <div className="preloader__loading" aria-live="polite">
+          <div
+            className="preloader__loading-track"
+            role="progressbar"
+            aria-label="Loading TiForge"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={loadProgress}
+          >
+            <span style={{ width: `${loadProgress}%` }} />
+          </div>
+          <span className="preloader__loading-label">
+            {isReady ? 'EXPERIENCE READY' : 'LOADING EXPERIENCE'}
+          </span>
+          <span className="preloader__loading-value">{String(loadProgress).padStart(2, '0')}%</span>
+        </div>
+
         <button
           type="button"
-          className="preloader__enter-prompt"
-          onClick={() => dismissFnRef.current?.()}
+          className="preloader__scroll-prompt"
+          data-visible={isReady ? '' : undefined}
+          aria-hidden={!isReady}
           aria-label="Enter TiForge 2.0"
+          onClick={handleEnter}
         >
           <span>SCROLL TO ENTER</span>
-          <ArrowDown size={17} />
+          <ArrowDown size={17} aria-hidden="true" />
         </button>
       </div>
 

@@ -119,10 +119,10 @@ function FaceRims() {
           <mesh position={[0, 0, 1.298]}>
             <torusGeometry args={[0.82, 0.022, 10, 96]} />
             <ShinyMetal
-              color="#d8b25c"
+              color="#FF9B62"
               metalness={1}
               roughness={0.07}
-              emissive="#96763a"
+              emissive="#D94820"
               emissiveIntensity={0.2}
             />
           </mesh>
@@ -147,10 +147,10 @@ function CornerStuds() {
         <mesh key={i} position={p} castShadow>
           <dodecahedronGeometry args={[0.195, 0]} />
           <ShinyMetal
-            color="#c6a45b"
+            color="#FF6333"
             metalness={0.98}
             roughness={0.08}
-            emissive="#6f521e"
+            emissive="#D94820"
             emissiveIntensity={0.12}
           />
         </mesh>
@@ -181,7 +181,7 @@ function InnerMechanism({ animate }: { animate: boolean }) {
       <mesh ref={a} castShadow>
         <torusGeometry args={[0.76, 0.078, 16, 96]} />
         <ShinyMetal
-          color="#c6a45b"
+          color="#FF6333"
           metalness={1}
           roughness={0.07}
           emissive="#7a581c"
@@ -190,28 +190,28 @@ function InnerMechanism({ animate }: { animate: boolean }) {
       </mesh>
       <mesh ref={b} rotation={[Math.PI / 2, 0.35, 0]} castShadow>
         <torusGeometry args={[0.69, 0.068, 16, 96]} />
-        <ShinyMetal color="#e8d9b5" metalness={1} roughness={0.06} />
+        <ShinyMetal color="#F0EEE8" metalness={1} roughness={0.06} />
       </mesh>
       <mesh ref={c} rotation={[0.6, Math.PI / 2, 0.2]} castShadow>
         <torusGeometry args={[0.61, 0.058, 16, 96]} />
-        <ShinyMetal color="#96763a" metalness={0.98} roughness={0.09} />
+        <ShinyMetal color="#D94820" metalness={0.98} roughness={0.09} />
       </mesh>
       <mesh castShadow>
         <icosahedronGeometry args={[0.39, 2]} />
         <meshPhysicalMaterial
-          color="#c6a45b"
+          color="#FF6333"
           metalness={0.85}
           roughness={0.06}
           clearcoat={1}
           clearcoatRoughness={0.04}
           envMapIntensity={1.8}
-          emissive="#9c6e21"
+          emissive="#D94820"
           emissiveIntensity={0.42}
         />
       </mesh>
       <mesh>
         <sphereGeometry args={[0.14, 32, 32]} />
-        <meshBasicMaterial color="#ffe5a3" />
+        <meshBasicMaterial color="#FF9B62" />
       </mesh>
     </group>
   );
@@ -255,7 +255,7 @@ function ArcaneCubeModel({
         {strutPositions.map((p, i) => (
           <mesh key={i} position={p} rotation={[0.7, 0.7, 0.7]}>
             <boxGeometry args={[0.08, 0.08, 1.05]} />
-            <ShinyMetal color="#c6a45b" metalness={0.96} roughness={0.09} />
+            <ShinyMetal color="#FF6333" metalness={0.96} roughness={0.09} />
           </mesh>
         ))}
       </group>
@@ -297,7 +297,7 @@ export default function ArcaneCube({
             <Lightformer
               form="rect"
               intensity={2.8}
-              color="#e8d9b5"
+              color="#F0EEE8"
               position={[-5, 2, 3]}
               scale={[5, 2.5, 1]}
               target={[0, 0, 0]}
@@ -305,7 +305,7 @@ export default function ArcaneCube({
             <Lightformer
               form="ring"
               intensity={2.5}
-              color="#c6a45b"
+              color="#FF6333"
               position={[0, 6, -3]}
               scale={6}
               target={[0, 0, 0]}
@@ -313,7 +313,7 @@ export default function ArcaneCube({
             <Lightformer
               form="rect"
               intensity={2.0}
-              color="#96763a"
+              color="#D94820"
               position={[0, -4, 4]}
               scale={[8, 2, 1]}
               target={[0, 0, 0]}
@@ -329,8 +329,8 @@ export default function ArcaneCube({
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
           />
-          <pointLight position={[-3, 1.5, -2]} intensity={20} color="#c6a45b" distance={9} />
-          <pointLight position={[2.2, -1.5, 3]} intensity={10} color="#e8d9b5" distance={7} />
+          <pointLight position={[-3, 1.5, -2]} intensity={20} color="#FF6333" distance={9} />
+          <pointLight position={[2.2, -1.5, 3]} intensity={10} color="#F0EEE8" distance={7} />
 
           <ArcaneCubeModel
             autoRotate={autoRotate}

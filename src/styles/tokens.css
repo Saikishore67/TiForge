@@ -1,21 +1,21 @@
 :root {
-  /* Core Palette — Beyond the Blueprint */
-  --color-black: #07111f;
-  --color-black-soft: #0b1b30;
-  --color-graphite: #10243e;
-  --color-graphite-light: #163152;
+  /* Core Palette — Obsidian + Signal Orange */
+  --color-black: #090B0E;
+  --color-black-soft: #171B20;
+  --color-graphite: #20252B;
+  --color-graphite-light: #2B3138;
 
-  --color-border: rgba(156, 199, 230, 0.2);
-  --color-border-strong: rgba(66, 221, 245, 0.38);
+  --color-border: rgba(240, 238, 232, 0.14);
+  --color-border-strong: rgba(255, 99, 51, 0.42);
 
-  --color-gold: #42ddf5;
-  --color-gold-light: #edf6ff;
-  --color-gold-deep: #287bff;
+  --color-gold: #FF6333;
+  --color-gold-light: #FF9B62;
+  --color-gold-deep: #D94820;
 
-  --color-white: #edf6ff;
-  --color-white-muted: rgba(225, 239, 251, 0.78);
-  --color-grey: #8fb3d6;
-  --color-grey-dark: #5c7fa3;
+  --color-white: #F0EEE8;
+  --color-white-muted: rgba(240, 238, 232, 0.78);
+  --color-grey: #A7A7A3;
+  --color-grey-dark: #777974;
 
   /* Supplementary Podium Accents */
   --color-silver: #bfc4ca;
@@ -27,9 +27,9 @@
   /* Gradients */
   --gradient-gold: linear-gradient(
     110deg,
-    #287bff 0%,
-    #42ddf5 52%,
-    #edf6ff 100%
+    #D94820 0%,
+    #FF6333 52%,
+    #FF9B62 100%
   );
 
   /* Typography */
