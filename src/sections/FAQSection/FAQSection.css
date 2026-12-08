@@ -75,21 +75,6 @@
 .faq-section__description a { color: var(--color-gold-light); text-decoration: underline; text-decoration-color: var(--color-gold-deep); text-underline-offset: 4px; }
 .faq-section__description a:hover { color: var(--color-white); }
 
-.faq-section__index {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: fit-content;
-  margin-top: clamp(36px, 6vw, 76px);
-  padding-top: 13px;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-grey-dark);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-}
-.faq-section__index span:first-child { color: var(--color-gold); }
-
 .faq-list { border-top: 1px solid var(--color-border-strong); }
 .faq-item { border-bottom: 1px solid var(--color-border); }
 .faq-item__trigger {
@@ -138,7 +123,6 @@
   .faq-section__layout { grid-template-columns: 1fr; gap: 34px; }
   .faq-section__intro { position: static; }
   .faq-section__title { font-size: clamp(3.2rem, 14vw, 5rem); }
-  .faq-section__index { margin-top: 28px; }
   .faq-item__trigger { min-height: 64px; grid-template-columns: 32px minmax(0, 1fr) 40px; gap: 10px; padding-block: 13px; }
   .faq-item__icon { width: 36px; height: 36px; }
   .faq-item__answer { padding: 0 48px 22px 42px; }

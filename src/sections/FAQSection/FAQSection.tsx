@@ -30,10 +30,6 @@ export function FAQSection() {
             <a href="#contact">Reach out to the organising team.</a>
           </p>
 
-          <div className="faq-section__index" aria-hidden="true">
-            <span>TF / 02</span>
-            <span>INFORMATION DESK</span>
-          </div>
         </header>
 
         <div className="faq-list">

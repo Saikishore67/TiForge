@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ParticleText from '@/components/ParticleText/ParticleText';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './Preloader.css';
 
@@ -9,21 +9,11 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
-const PRELOAD_IMAGES = [
-  '/assets/tiforge-logo.png',
-  '/assets/hero/architecture.webp',
-  '/assets/about/left.jpg',
-  '/assets/about/right.jpg',
-  '/assets/about/center.jpg',
-  ...Array.from({ length: 8 }, (_, index) => `/assets/gallery/${String(index + 1).padStart(2, '0')}.jpg`),
-];
-
 export function Preloader({ onEnter, onComplete }: PreloaderProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [isReady, setIsReady] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const enteredRef = useRef(false);
+  const particleRef = useRef<HTMLDivElement | null>(null);
+  const transitionStartedRef = useRef(false);
 
   useEffect(() => {
     const previousOverflow = document.documentElement.style.overflow;
@@ -35,173 +25,103 @@ export function Preloader({ onEnter, onComplete }: PreloaderProps) {
     };
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    const startedAt = performance.now();
-    const minimumLoadingMs = 1500;
-    const progressTimer = window.setInterval(() => {
-      const elapsed = performance.now() - startedAt;
-      setLoadProgress(Math.min(94, Math.floor((elapsed / minimumLoadingMs) * 94)));
-    }, 40);
-
-    const imageLoads = PRELOAD_IMAGES.map((src) => new Promise<void>((resolve) => {
-      const image = new Image();
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        resolve();
-      };
-      image.onload = finish;
-      image.onerror = finish;
-      image.src = src;
-      if (image.complete) finish();
-    }));
-
-    const fontsReady = (document.fonts?.ready ?? Promise.resolve()).then(() => undefined);
-    const minimumDisplay = new Promise<void>((resolve) => window.setTimeout(resolve, minimumLoadingMs));
-
-    Promise.all([...imageLoads, fontsReady, minimumDisplay]).then(() => {
-      if (cancelled) return;
-      window.clearInterval(progressTimer);
-      setLoadProgress(100);
-      setIsReady(true);
-    });
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(progressTimer);
-    };
-  }, []);
-
-  const handleEnter = () => {
-    if (!isReady || enteredRef.current) return;
-    enteredRef.current = true;
-    const overlay = overlayRef.current;
+  const handleTextReady = () => {
+    if (transitionStartedRef.current) return;
+    transitionStartedRef.current = true;
     document.documentElement.classList.remove('preloader-active');
     onEnter();
-    if (!overlay || prefersReducedMotion) {
+
+    const overlay = overlayRef.current;
+    const particle = particleRef.current;
+    if (!overlay || !particle || prefersReducedMotion) {
       onComplete();
       return;
     }
 
-    gsap.to(overlay, {
-      opacity: 0,
-      scale: 1.015,
-      duration: 1.05,
-      ease: 'power3.inOut',
-      onComplete,
-    });
+    let attempts = 0;
+    const moveIntoHeroWordmark = () => {
+      const heroWordmark = document.querySelector<HTMLElement>('.hero__wordmark-wrap');
+      if (!heroWordmark || heroWordmark.getBoundingClientRect().width === 0) {
+        attempts += 1;
+        if (attempts < 60) requestAnimationFrame(moveIntoHeroWordmark);
+        else onComplete();
+        return;
+      }
+
+      const start = particle.getBoundingClientRect();
+      const target = heroWordmark.getBoundingClientRect();
+      const x = target.left + target.width / 2 - (start.left + start.width / 2);
+      const y = target.top + target.height / 2 - (start.top + start.height / 2);
+      // Match the visible particle glyph bounds to the exact responsive fit
+      // used by TechText. The preloader canvas fills the viewport, so its box
+      // dimensions cannot be used as a proxy for the visible title size.
+      const measureCanvas = document.createElement('canvas');
+      const measureContext = measureCanvas.getContext('2d');
+      let titleScaleX = 1;
+      let titleScaleY = 1;
+      if (measureContext) {
+        const fontFamily = "'Space Grotesk', system-ui, sans-serif";
+        const letterSpacing = measureContext.letterSpacing;
+        const measureAt = (size: number) => {
+          measureContext.font = `600 ${size}px ${fontFamily}`;
+          if ('letterSpacing' in measureContext) measureContext.letterSpacing = `${-0.05 * size}px`;
+          const metrics = measureContext.measureText('TIFORGE 2.0');
+          return {
+            width: metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight,
+            height: metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent,
+          };
+        };
+        const natural = measureAt(150);
+        const fit = Math.min(1, (target.width * 0.9) / Math.max(1, natural.width), (target.height * 0.66) / Math.max(1, natural.height));
+        const heroGlyph = measureAt(150 * fit);
+        if ('letterSpacing' in measureContext && letterSpacing !== undefined) measureContext.letterSpacing = letterSpacing;
+        const particleText = particle.querySelector<HTMLElement>('.particle-text');
+        const sourceGlyphWidth = Number(particleText?.dataset.glyphWidth) || 1;
+        const sourceGlyphHeight = Number(particleText?.dataset.glyphHeight) || 1;
+        titleScaleX = heroGlyph.width / sourceGlyphWidth;
+        titleScaleY = heroGlyph.height / sourceGlyphHeight;
+      }
+      const timeline = gsap.timeline({ onComplete });
+
+      timeline
+        .to(particle, { x, y, scaleX: titleScaleX, scaleY: titleScaleY, duration: 1.2, ease: 'power3.inOut' }, 0)
+        .to(overlay, { backgroundColor: 'rgba(9, 11, 14, 0)', duration: 1.2, ease: 'power2.inOut' }, 0)
+        .to(particle, { opacity: 0, duration: 0.18, ease: 'power1.out' }, 1.02)
+        .to(overlay, { opacity: 0, duration: 0.2, ease: 'power1.out' }, 1.08);
+    };
+
+    requestAnimationFrame(moveIntoHeroWordmark);
   };
 
-  useEffect(() => {
-    if (!isReady) return;
-    let touchStartY = 0;
-
-    const onWheel = (event: WheelEvent) => {
-      event.preventDefault();
-      if (event.deltaY > 0) handleEnter();
-    };
-    const onTouchStart = (event: TouchEvent) => {
-      touchStartY = event.touches[0]?.clientY ?? 0;
-    };
-    const onTouchMove = (event: TouchEvent) => {
-      event.preventDefault();
-      const currentY = event.touches[0]?.clientY ?? touchStartY;
-      const deltaY = touchStartY - currentY;
-      touchStartY = currentY;
-      if (deltaY > 3) handleEnter();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') {
-        event.preventDefault();
-        handleEnter();
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: false });
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isReady, prefersReducedMotion, onEnter, onComplete]);
-
   return (
-    <div
-      ref={overlayRef}
-      className="preloader"
-      aria-label="TiForge 2.0 introduction"
-      aria-busy={!isReady}
-    >
-      <div className="preloader__grid" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="preloader__glow preloader__glow--one" aria-hidden="true" />
-      <div className="preloader__glow preloader__glow--two" aria-hidden="true" />
-
-      <div className="preloader__content">
-        <span className="preloader__eyebrow">
-          TIFORGE <span> / </span> 2.0
-        </span>
-
-        <div className="preloader__title">
-          <span className="preloader__title-line">A NEW</span>
-          <span className="preloader__title-accent">PERSPECTIVE.</span>
-        </div>
-
-        <p className="preloader__description">
-          The future isn't discovered.
-          <br />
-          It's engineered.
-        </p>
-
-        <div className="preloader__loading" aria-live="polite">
-          <div
-            className="preloader__loading-track"
-            role="progressbar"
-            aria-label="Loading TiForge"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={loadProgress}
-          >
-            <span style={{ width: `${loadProgress}%` }} />
-          </div>
-          <span className="preloader__loading-label">
-            {isReady ? 'EXPERIENCE READY' : 'LOADING EXPERIENCE'}
-          </span>
-          <span className="preloader__loading-value">{String(loadProgress).padStart(2, '0')}%</span>
-        </div>
-
-        <button
-          type="button"
-          className="preloader__scroll-prompt"
-          data-visible={isReady ? '' : undefined}
-          aria-hidden={!isReady}
-          aria-label="Enter TiForge 2.0"
-          onClick={handleEnter}
-        >
-          <span>SCROLL TO ENTER</span>
-          <ArrowDown size={17} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="preloader__footer">
-        <span>RE:IMAGINE — ENGINEERING A BETTER TOMORROW</span>
-        <span>REC / CHENNAI</span>
-      </div>
-
-      <div className="preloader__corner-mark" aria-hidden="true">
-        <span>01</span>
-        <span className="preloader__corner-line" />
-        <span>2027</span>
+    <div ref={overlayRef} className="preloader" aria-label="TiForge 2.0 introduction">
+      <div ref={particleRef} className="preloader__particle-shell">
+        <ParticleText
+          className="preloader__particle-text"
+          text="TIFORGE 2.0"
+          particleSize={2.2}
+          density={4}
+          color="currentColor"
+          highlightColor="#ff5a36"
+          highlightMode="motion"
+          shape="circle"
+          intro="gather"
+          scatter={190}
+          gatherDuration={2300}
+          stagger={420}
+          clickBurst
+          burstStrength={1}
+          pointerRepel={42}
+          repelRadius={120}
+          idleDrift={0.8}
+          trigger="mount"
+          fontSize={150}
+          fontWeight={600}
+          fontFamily="'Space Grotesk', system-ui, sans-serif"
+          gatherFromViewport
+          glow
+          onIntroComplete={handleTextReady}
+        />
       </div>
     </div>
   );
