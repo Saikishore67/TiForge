@@ -51,8 +51,6 @@ export function BlueprintEffects() {
         clickBurst
         trailColor="#ff6333"
         gooeyFilter={false}
-        avoidPadding={52}
-        avoidSelector="button,a[href],[role='button'],input,textarea,select,img,picture,video,figure,canvas,h1,h2,h3,h4,p,li,label,figcaption,span,small,strong,em,.hero__content,.about-visuals,.forge-gallery__carousel-shell,.communities-section__card"
       />
     </>
   );

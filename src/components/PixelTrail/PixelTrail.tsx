@@ -26,8 +26,6 @@ export interface PixelTrailProps {
   glow?: number;
   imageSrc?: string;
   dpr?: number;
-  avoidSelector?: string;
-  avoidPadding?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -51,8 +49,6 @@ interface Settings {
   shine: number;
   glow: number;
   dpr?: number;
-  avoidSelector: string;
-  avoidPadding: number;
 }
 
 interface TrailPoint {
@@ -319,8 +315,6 @@ export default function PixelTrail({
   glow = 0.4,
   imageSrc,
   dpr,
-  avoidSelector = '',
-  avoidPadding = 48,
   className = '',
   style
 }: PixelTrailProps) {
@@ -347,9 +341,7 @@ export default function PixelTrail({
     clickBurst,
     shine: Math.min(Math.max(shine, 0), 1),
     glow: Math.min(Math.max(glow, 0), 1),
-    dpr,
-    avoidSelector,
-    avoidPadding: Math.max(0, avoidPadding)
+    dpr
   };
 
   useEffect(() => {
@@ -669,61 +661,12 @@ export default function PixelTrail({
       };
     };
 
-    let avoidTargets: HTMLElement[] = [];
-    const refreshAvoidTargets = () => {
-      if (!settingsRef.current.avoidSelector) {
-        avoidTargets = [];
-        return;
-      }
-      try {
-        avoidTargets = Array.from(document.querySelectorAll<HTMLElement>(settingsRef.current.avoidSelector))
-          .filter(target => !container.contains(target));
-      } catch {
-        avoidTargets = [];
-      }
-    };
-    refreshAvoidTargets();
-
-    const getProtectedRects = (clientX: number, clientY: number) => {
-      const s = settingsRef.current;
-      const padding = Math.max(s.avoidPadding, Math.max(state.width, state.height) * s.trailSize * 1.1);
-      const nearby: DOMRect[] = [];
-      for (const target of avoidTargets) {
-        if (!target.isConnected) continue;
-        const rect = target.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) continue;
-        if (
-          clientX >= rect.left - padding && clientX <= rect.right + padding &&
-          clientY >= rect.top - padding && clientY <= rect.bottom + padding
-        ) nearby.push(rect);
-      }
-      return { nearby, padding };
-    };
-
-    const clearTrail = () => {
-      state.points.length = 0;
-      state.force = 0;
-      updateTrail(0);
-      draw();
-    };
-
     const onMove = (event: PointerEvent) => {
       const { x, y, inside } = toUv(event);
       const pointer = state.pointer;
       const now = performance.now();
       if (inside) {
         const s = settingsRef.current;
-        const { nearby } = getProtectedRects(event.clientX, event.clientY);
-        if (nearby.length) {
-          // Clear every trail mark while near protected content so older marks
-          // cannot remain visible over an asset after the pointer reaches it.
-          clearTrail();
-          pointer.x = x;
-          pointer.y = y;
-          pointer.at = now;
-          pointer.inside = false;
-          return;
-        }
         const elapsed = Math.max(0.008, (now - pointer.at) / 1000);
         if (pointer.inside) {
           pointer.vx += ((x - pointer.x) / elapsed - pointer.vx) * 0.5;
@@ -744,10 +687,6 @@ export default function PixelTrail({
     const onDown = (event: PointerEvent) => {
       const { x, y, inside } = toUv(event);
       if (!inside || !settingsRef.current.clickBurst) return;
-      if (getProtectedRects(event.clientX, event.clientY).nearby.length) {
-        clearTrail();
-        return;
-      }
       burst(x, y);
       wake();
     };
@@ -767,8 +706,6 @@ export default function PixelTrail({
       if (state.visible) wake();
     });
     visibility.observe(container);
-    const avoidObserver = new MutationObserver(refreshAvoidTargets);
-    avoidObserver.observe(document.body, { childList: true, subtree: true });
 
     const onLost = (event: Event) => {
       event.preventDefault();
@@ -802,7 +739,6 @@ export default function PixelTrail({
       cancelAnimationFrame(state.raf);
       resizeObserver.disconnect();
       visibility.disconnect();
-      avoidObserver.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
