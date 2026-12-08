@@ -19,30 +19,17 @@
   will-change: transform;
 }
 
-.cursor-ambient-glow {
+.pixel-trail-cursor {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 440px;
-  height: 440px;
-  margin-left: -220px;
-  margin-top: -220px;
-  border-radius: 50%;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  background: radial-gradient(
-    circle,
-    rgba(255, 99, 51, 0.1) 0%,
-    rgba(255, 99, 51, 0.04) 40%,
-    transparent 70%
-  );
-  transition: opacity 350ms ease;
-  will-change: transform, opacity;
+  opacity: 0.72;
+  mix-blend-mode: screen;
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .cursor-ambient-glow {
+  .pixel-trail-cursor {
     display: none;
   }
 }

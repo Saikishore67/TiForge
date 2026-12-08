@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 
 import './TechText.css';
@@ -1080,4 +1080,4 @@ const TechText = ({
   );
 };
 
-export default TechText;
+export default memo(TechText);

@@ -1,12 +1,9 @@
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import PixelTrail from '@/components/PixelTrail/PixelTrail';
 import './BlueprintEffects.css';
 
 export function BlueprintEffects() {
   const beamRef = useRef<HTMLDivElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const beam = beamRef.current;
@@ -30,44 +27,33 @@ export function BlueprintEffects() {
     };
   }, []);
 
-  useEffect(() => {
-    const glow = glowRef.current;
-    if (
-      !glow ||
-      prefersReducedMotion ||
-      !window.matchMedia('(pointer: fine)').matches
-    ) {
-      return;
-    }
-
-    const xTo = gsap.quickTo(glow, 'x', { duration: 0.65, ease: 'power3.out' });
-    const yTo = gsap.quickTo(glow, 'y', { duration: 0.65, ease: 'power3.out' });
-
-    const onMouseMove = (event: MouseEvent) => {
-      glow.style.opacity = '1';
-      xTo(event.clientX);
-      yTo(event.clientY);
-    };
-
-    const onMouseLeave = () => {
-      glow.style.opacity = '0';
-    };
-
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    document.addEventListener('mouseleave', onMouseLeave);
-
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseleave', onMouseLeave);
-    };
-  }, [prefersReducedMotion]);
-
   return (
     <>
       <div className="scroll-progress-track" aria-hidden="true">
         <div ref={beamRef} className="scroll-progress-beam" />
       </div>
-      <div ref={glowRef} className="cursor-ambient-glow" aria-hidden="true" />
+      <PixelTrail
+        className="pixel-trail-cursor"
+        style={{ position: 'fixed', inset: 0, zIndex: 2, width: '100vw', height: '100dvh' }}
+        gridSize={200}
+        trailSize={0.06}
+        maxAge={450}
+        interpolate={1.5}
+        color="#ff6333"
+        shape="square"
+        gap={0.08}
+        decay="dither"
+        flow={0}
+        gravity={0}
+        sparkle={0}
+        shine={0.6}
+        glow={0.4}
+        clickBurst
+        trailColor="#ff6333"
+        gooeyFilter={false}
+        avoidPadding={52}
+        avoidSelector="button,a[href],[role='button'],input,textarea,select,img,picture,video,figure,canvas,h1,h2,h3,h4,p,li,label,figcaption,span,small,strong,em,.hero__content,.about-visuals,.forge-gallery__carousel-shell,.communities-section__card"
+      />
     </>
   );
 }

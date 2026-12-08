@@ -81,6 +81,9 @@ export function Navbar() {
               className="navbar__logo"
               width={190}
               height={190}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </a>
 

@@ -38,6 +38,7 @@ export function CommunitiesSection() {
                 alt={club.name}
                 className="communities-section__logo"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           ))}

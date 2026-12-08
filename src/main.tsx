@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/typography.css';
 import './styles/global.css';
 import './styles/animations.css';
+import 'lenis/dist/lenis.css';
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(

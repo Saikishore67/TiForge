@@ -91,6 +91,7 @@ export function ProblemModal({ track, statements, onClose }: ProblemModalProps) 
           <motion.div
             ref={dialogRef}
             className="problem-modal"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}

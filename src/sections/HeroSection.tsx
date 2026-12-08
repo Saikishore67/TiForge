@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/Buttons/SecondaryButton';
@@ -10,6 +10,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './HeroSection.css';
 
 const EVENT_TARGET_MS = new Date('2027-01-30T09:00:00+05:30').getTime();
+const STAR_COLORS: string[] = [];
 const COUNTDOWN_DIGIT_STYLE: CSSProperties = {
   boxSizing: 'border-box',
   minWidth: '0.72em',
@@ -46,6 +47,13 @@ export function HeroSection({
   const contentRef = useRef<HTMLDivElement | null>(null);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
   const onRevealCompleteRef = useRef(onRevealComplete);
+  const revealRefCallbacks = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, index) => (element: HTMLDivElement | null) => {
+        revealRefs.current[index] = element;
+      }),
+    []
+  );
 
   useEffect(() => {
     onRevealCompleteRef.current = onRevealComplete;
@@ -142,10 +150,6 @@ export function HeroSection({
     };
   }, [prefersReducedMotion]);
 
-  const setRevealRef = (index: number) => (element: HTMLDivElement | null) => {
-    revealRefs.current[index] = element;
-  };
-
   return (
     <section
       id="hero"
@@ -161,7 +165,7 @@ export function HeroSection({
         starSpeed={0.5}
         mouseRepulsion
         clickWarp
-        starColors={[]}
+        starColors={STAR_COLORS}
         hueShift={140}
         saturation={0}
         starSize={1}
@@ -179,11 +183,11 @@ export function HeroSection({
         <div className="hero__split">
           {/* Left: Massive TIFORGE lockup + details + CTAs */}
           <div ref={contentRef} className="hero__content">
-            <div ref={setRevealRef(0)} className="hero__kicker">
+            <div ref={revealRefCallbacks[0]} className="hero__kicker">
               AN INTERNATIONAL LEVEL HACKATHON
             </div>
 
-            <div ref={setRevealRef(1)} className="hero__wordmark-wrap">
+            <div ref={revealRefCallbacks[1]} className="hero__wordmark-wrap">
               <h1 className="hero__wordmark" aria-label="TiForge 2.0">
                 <TechText
                   text="TIFORGE 2.0"
@@ -216,21 +220,21 @@ export function HeroSection({
               </h1>
             </div>
 
-            <div ref={setRevealRef(2)} className="hero__date">
+            <div ref={revealRefCallbacks[2]} className="hero__date">
               30 — 31 JAN 2027
             </div>
 
-            <div ref={setRevealRef(3)} className="hero__venue">
+            <div ref={revealRefCallbacks[3]} className="hero__venue">
               RAJALAKSHMI ENGINEERING COLLEGE, CHENNAI
             </div>
 
-            <div ref={setRevealRef(4)} className="hero__tagline">
+            <div ref={revealRefCallbacks[4]} className="hero__tagline">
               <span>IMAGINE.</span>{' '}
               <span>ENGINEER.</span>{' '}
               <span className="hero__tagline-accent">TRANSFORM.</span>
             </div>
 
-            <div ref={setRevealRef(5)} className="hero__counter" aria-label="Event countdown">
+            <div ref={revealRefCallbacks[5]} className="hero__counter" aria-label="Event countdown">
               <p className="hero__counter-heading"></p>
               <div className="hero__counter-time">
                 <div className="hero__counter-item">
@@ -255,7 +259,7 @@ export function HeroSection({
               </div>
             </div>
 
-            <div ref={setRevealRef(6)} className="hero__actions">
+            <div ref={revealRefCallbacks[6]} className="hero__actions">
               <PrimaryButton
                 label="Register Now"
                 href={SITE_CONFIG.registerUrl}

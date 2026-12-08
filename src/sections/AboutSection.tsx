@@ -140,7 +140,7 @@ export function AboutSection() {
             <div className="about-photo-stack">
               {ABOUT_PHOTOS.map((photo, index) => (
                 <figure className={`about-photo-card about-photo-card--${index + 1}`} key={photo.src}>
-                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>

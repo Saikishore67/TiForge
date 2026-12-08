@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type HTMLAttributes } from 'react';
+import { memo, useEffect, useRef, type HTMLAttributes } from 'react';
 import './Galaxy.css';
 
 export type GalaxyDirection = 'forward' | 'backward';
@@ -655,4 +655,4 @@ const Galaxy = ({
   );
 };
 
-export default Galaxy;
+export default memo(Galaxy);

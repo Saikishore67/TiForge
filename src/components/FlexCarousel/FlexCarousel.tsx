@@ -1248,6 +1248,13 @@ const FlexCarousel = ({
     const onWheel = (e: WheelEvent) => {
       const s = settingsRef.current;
       if (!s || e.ctrlKey) return;
+      const consumeWheel = () => {
+        // Lenis listens at the window level and does not use preventDefault()
+        // as its opt-out signal. Stop Lenis only when this carousel consumes
+        // the gesture; boundary gestures remain available to page scrolling.
+        (e as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true;
+        e.preventDefault();
+      };
       let dx = e.deltaX;
       let dy = e.deltaY;
       if (e.shiftKey && Math.abs(dx) < Math.abs(dy)) {
@@ -1270,7 +1277,7 @@ const FlexCarousel = ({
         if (lastPhotoPosition < pos) lastPhotoPosition += m.loop;
         const nextGoal = goal + delta * 1.25;
         if (goal >= lastPhotoPosition - 1) return;
-        e.preventDefault();
+        consumeWheel();
         skipIntro();
         interactedAt = performance.now();
         if (closeFocus()) return;
@@ -1290,7 +1297,7 @@ const FlexCarousel = ({
         if (firstPhotoPosition > pos) firstPhotoPosition -= m.loop;
         const nextGoal = goal + delta * 1.25;
         if (goal <= firstPhotoPosition + 1) return;
-        e.preventDefault();
+        consumeWheel();
         skipIntro();
         interactedAt = performance.now();
         if (closeFocus()) return;
@@ -1301,7 +1308,7 @@ const FlexCarousel = ({
         return;
       }
 
-      e.preventDefault();
+      consumeWheel();
       skipIntro();
       interactedAt = performance.now();
       if (closeFocus()) return;

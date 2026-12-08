@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import FlexCarousel from '@/components/FlexCarousel/FlexCarousel';
 import './GallerySection.css';
 
@@ -32,6 +32,8 @@ export function GallerySection() {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
+  const [carouselNearViewport, setCarouselNearViewport] = useState(false);
+  const carouselShellRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 767px)');
@@ -40,6 +42,26 @@ export function GallerySection() {
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
+
+  useEffect(() => {
+    if (isMobile || carouselNearViewport) return;
+    const shell = carouselShellRef.current;
+    if (!shell) return;
+    if (!('IntersectionObserver' in window)) {
+      setCarouselNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setCarouselNearViewport(true);
+        observer.disconnect();
+      },
+      { rootMargin: '700px 0px' }
+    );
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, [isMobile, carouselNearViewport]);
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -80,7 +102,7 @@ export function GallerySection() {
                   aria-label={`Enlarge ${photo.category.toLowerCase()} photo`}
                   onClick={() => setSelectedPhoto(photo)}
                 >
-                  <img src={photo.src} alt={`${photo.category} — ${photo.title}`} loading="lazy" />
+                  <img src={photo.src} alt={`${photo.category} — ${photo.title}`} loading="lazy" decoding="async" />
                   <div className="forge-gallery__mobile-caption">
                     <span className="forge-gallery__mobile-category">{photo.category}</span>
                     <span className="forge-gallery__mobile-title">{photo.title}</span>
@@ -93,8 +115,8 @@ export function GallerySection() {
       </div>
 
       {!isMobile && (
-        <div className="forge-gallery__carousel-shell">
-          <FlexCarousel
+        <div ref={carouselShellRef} className="forge-gallery__carousel-shell">
+          {carouselNearViewport && <FlexCarousel
             className="forge-gallery__carousel"
             items={carouselItems}
             preset="liquid"
@@ -119,13 +141,14 @@ export function GallerySection() {
             autoplay={false}
             interval={4}
             captureWheel
-          />
+          />}
         </div>
       )}
 
       {isMobile && selectedPhoto && (
         <div
           className="forge-gallery__lightbox"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={`${selectedPhoto.category}: ${selectedPhoto.title}`}
@@ -140,7 +163,7 @@ export function GallerySection() {
             ×
           </button>
           <figure className="forge-gallery__lightbox-content" onClick={(event) => event.stopPropagation()}>
-            <img src={selectedPhoto.src} alt={`${selectedPhoto.category} — ${selectedPhoto.title}`} />
+            <img src={selectedPhoto.src} alt={`${selectedPhoto.category} — ${selectedPhoto.title}`} loading="eager" decoding="async" />
             <figcaption>
               <span className="forge-gallery__mobile-category">{selectedPhoto.category}</span>
               <span>{selectedPhoto.title}</span>

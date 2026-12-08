@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './Preloader.css';
 
 interface PreloaderProps {
-  onEnter: () => void;
+  onEnter: () => void | Promise<void>;
   onComplete: () => void;
 }
 
@@ -25,11 +25,11 @@ export function Preloader({ onEnter, onComplete }: PreloaderProps) {
     };
   }, []);
 
-  const handleTextReady = () => {
+  const handleTextReady = async () => {
     if (transitionStartedRef.current) return;
     transitionStartedRef.current = true;
+    await onEnter();
     document.documentElement.classList.remove('preloader-active');
-    onEnter();
 
     const overlay = overlayRef.current;
     const particle = particleRef.current;
@@ -94,7 +94,7 @@ export function Preloader({ onEnter, onComplete }: PreloaderProps) {
   };
 
   return (
-    <div ref={overlayRef} className="preloader" aria-label="TiForge 2.0 introduction">
+    <div ref={overlayRef} className="preloader" data-lenis-prevent aria-label="TiForge 2.0 introduction">
       <div ref={particleRef} className="preloader__particle-shell">
         <ParticleText
           className="preloader__particle-text"
