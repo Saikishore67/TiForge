@@ -53,8 +53,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(100%, 760px);
-  gap: 1.35rem;
+  width: min(100%, 1400px);
+  gap: 1rem;
   text-align: center;
 }
 
@@ -87,12 +87,12 @@
 
 .hero__wordmark-wrap {
   width: 100%;
-  max-width: 760px;
+  max-width: 1400px;
 }
 
 .hero__wordmark {
   width: 100%;
-  height: clamp(88px, 15vw, 180px);
+  height: clamp(130px, 13vw, 160px);
   margin: 0;
   color: var(--hero-white);
 }
@@ -129,14 +129,14 @@
 }
 
 .hero__counter {
-  --countdown-radius: clamp(10px, 1.2vw, 22px);
+  --countdown-radius: clamp(12px, 1.4vw, 20px);
   position: relative;
   overflow: hidden;
-  width: min(100%, 720px);
+  width: min(100%, calc(460px + 48px));
   display: grid;
   justify-items: center;
-  gap: 1rem;
-  padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 1.25rem;
+  gap: 0.75rem;
+  padding: 0.8rem clamp(0.85rem, 1.7vw, 1.4rem) 0.65rem;
   border-radius: var(--countdown-radius);
   border: 1px solid var(--color-border);
   background: rgba(23, 27, 32, 0.88);
@@ -154,10 +154,11 @@
 
 .hero__counter-time {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(0.25rem, 1.5vw, 1.25rem);
+  gap: clamp(0.1rem, 0.5vw, 0.35rem);
+  padding: 0;
 }
 
 .hero__counter::after {
@@ -182,6 +183,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   min-width: 0;
   gap: 0.5rem;
 }
@@ -190,6 +192,9 @@
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--hero-white);
+  width: 100%;
+  justify-content: center;
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem) !important;
 }
 
 .hero__counter-label {
@@ -216,6 +221,56 @@
   margin-top: 0.2rem;
 }
 
+@media (max-width: 600px) {
+  .hero__counter {
+    width: 100%;
+    gap: 0.55rem;
+    padding: 0.8rem 0.55rem 0.7rem;
+  }
+
+  .hero__counter-time {
+    gap: 0.15rem;
+  }
+
+  .hero__counter-item {
+    flex: 1 1 0;
+    gap: 0.4rem;
+  }
+
+  .hero__counter-value {
+    font-size: clamp(1.35rem, 7vw, 1.8rem) !important;
+  }
+
+  .hero__counter-value .counter__digit {
+    margin-inline: 1px !important;
+  }
+
+  .hero__counter-label {
+    font-size: clamp(0.46rem, 2.3vw, 0.58rem);
+    letter-spacing: 0.08em;
+  }
+
+  .hero__counter-sep {
+    flex: 0 0 auto;
+    margin-top: -0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__counter {
+    padding-inline: 0.4rem;
+  }
+
+  .hero__counter-value {
+    font-size: 1.25rem !important;
+  }
+
+  .hero__counter-sep {
+    font-size: 0.7rem;
+  }
+}
+
 @media (max-width: 900px) {
   .hero__content {
     align-items: center;
@@ -234,6 +289,10 @@
     gap: 0.85rem;
   }
 
+  .hero__counter {
+    width: min(100%, calc(340px + 28px));
+  }
+
   .hero__actions .btn {
     width: 100%;
     justify-content: center;
@@ -247,8 +306,8 @@
   }
 
   .hero__content {
-    width: min(100%, 680px);
-    gap: 0.72rem;
+    width: min(100%, 860px);
+    gap: 1rem;
   }
 
   .hero__kicker {
@@ -256,11 +315,11 @@
   }
 
   .hero__wordmark-wrap {
-    max-width: 640px;
+    max-width: 800px;
   }
 
   .hero__wordmark {
-    height: clamp(72px, 12vh, 112px);
+    height: clamp(130px, 13vw, 160px);
   }
 
   .hero__date {
@@ -277,13 +336,13 @@
   }
 
   .hero__counter {
-    width: min(100%, 620px);
-    gap: 0.65rem;
-    padding: 0.9rem 1.6rem 0.75rem;
+    width: min(100%, calc(420px + 40px));
+    gap: 0.45rem;
+    padding: 0.65rem 0.85rem 0.5rem;
   }
 
   .hero__counter-value {
-    font-size: clamp(1.4rem, 3vw, 3rem) !important;
+    font-size: clamp(1.75rem, 3.1vw, 2.45rem) !important;
   }
 
   .hero__counter-label {

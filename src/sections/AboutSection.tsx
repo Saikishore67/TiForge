@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Trophy } from 'lucide-react';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/Buttons/SecondaryButton';
 import { BlueprintWireframe } from '@/components/BlueprintWireframe/BlueprintWireframe';
@@ -90,7 +91,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       className="about-section"
-      aria-label="What is TiForge?"
+      aria-label="About TI Forge 2.0"
     >
       <BlueprintWireframe variant="about" />
       <div className="about-section__grid-lines" aria-hidden="true">
@@ -105,10 +106,6 @@ export function AboutSection() {
           {/* Left Column: Heading + tighter written content & CTAs */}
           <div className="about-content">
             <header ref={headerRef} className="about-header">
-              <div className="about-eyebrow text-eyebrow">
-                <span className="about-eyebrow-rule" aria-hidden="true" />
-                <span>03 / WHAT IS TIFORGE</span>
-              </div>
               <h2 className="about-title">
                 What is <span className="about-title__accent">TiForge?</span>
               </h2>
@@ -116,17 +113,32 @@ export function AboutSection() {
 
             <div ref={contentRef} className="about-body-block">
               <p className="about-lead">
-                Ideas are everywhere. Engineering makes them real.
+                REAL PROBLEMS. BOLD IDEAS. BUILT TO MAKE AN IMPACT.
               </p>
               <p className="about-copy">
-                TiForge is a platform for student innovators, engineers and creators to come
-                together, take on real-world challenges and turn ambitious ideas into meaningful
-                technological solutions.
+                TI Forge 2.0 is where innovation meets real-world challenges. Bringing together
+                aspiring innovators, technology enthusiasts and problem-solvers, it creates a
+                platform to turn ambitious ideas into practical, impactful solutions.
               </p>
               <p className="about-copy">
-                At TiForge 2.0, participants will explore problems across six technology tracks,
-                collaborate with other builders and create solutions that can make a difference.
+                TI Forge 2.0 brings together 450+ teams and 1,800+ participants to push boundaries,
+                explore emerging technologies and engineer solutions that matter.
               </p>
+              <p className="about-copy">
+                More than a hackathon, TI Forge 2.0 is a space for collaboration, industry connect
+                and talent discovery, bridging the gap between classroom learning and real-world
+                innovation.
+              </p>
+
+              <div className="about-prize" aria-label="Prize pool: 3 lakh rupees">
+                <div className="about-prize__icon" aria-hidden="true">
+                  <Trophy size={34} strokeWidth={1.7} />
+                </div>
+                <div className="about-prize__copy">
+                  <span className="about-prize__label">TOTAL PRIZE POOL</span>
+                  <strong className="about-prize__amount">₹3,00,000</strong>
+                </div>
+              </div>
 
               <div className="about-actions">
                 <PrimaryButton label="Explore TiForge" href="#problem-statements" />

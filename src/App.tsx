@@ -12,6 +12,7 @@ const loadEventTimelineSection = () => import('@/sections/EventTimelineSection')
 const loadGallerySection = () => import('@/sections/GallerySection/GallerySection');
 const loadCommunitiesSection = () => import('@/sections/CommunitiesSection/CommunitiesSection');
 const loadFAQSection = () => import('@/sections/FAQSection/FAQSection');
+const loadCollaborationSection = () => import('@/sections/CollaborationSection/CollaborationSection');
 const loadContactSection = () => import('@/sections/ContactSection/ContactSection');
 
 const BlueprintEffects = lazy(() => loadBlueprintEffects().then(module => ({ default: module.BlueprintEffects })));
@@ -23,6 +24,7 @@ const EventTimelineSection = lazy(() => loadEventTimelineSection().then(module =
 const GallerySection = lazy(() => loadGallerySection().then(module => ({ default: module.GallerySection })));
 const CommunitiesSection = lazy(() => loadCommunitiesSection().then(module => ({ default: module.CommunitiesSection })));
 const FAQSection = lazy(() => loadFAQSection().then(module => ({ default: module.FAQSection })));
+const CollaborationSection = lazy(() => loadCollaborationSection().then(module => ({ default: module.CollaborationSection })));
 const ContactSection = lazy(() => loadContactSection().then(module => ({ default: module.ContactSection })));
 
 const preloadSiteModules = () =>
@@ -36,6 +38,7 @@ const preloadSiteModules = () =>
     loadGallerySection(),
     loadCommunitiesSection(),
     loadFAQSection(),
+    loadCollaborationSection(),
     loadContactSection(),
   ]).then(() => undefined);
 
@@ -79,6 +82,7 @@ function App() {
               <GallerySection />
               <CommunitiesSection />
               <FAQSection />
+              <CollaborationSection />
               <ContactSection />
             </main>
           </Suspense>

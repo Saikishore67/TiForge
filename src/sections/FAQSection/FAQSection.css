@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(76px, 9vw, 136px);
+  padding: clamp(76px, 9vw, 136px) 0 clamp(24px, 3vw, 40px);
   background: var(--color-black);
 }
 

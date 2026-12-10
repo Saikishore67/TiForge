@@ -23,10 +23,10 @@ export function CommunitiesSection() {
       <div className="container communities-section__container">
         <header className="communities-section__header">
           <p className="communities-section__eyebrow">
-            09 / COMMUNITIES <span>— POWERED BY</span>
+            09 / SPONSORS <span>— POWERED BY</span>
           </p>
           <h2 id="communities-title" className="communities-section__heading">
-            OUR <em>COMMUNITIES.</em>
+            OUR <em>SPONSORS.</em>
           </h2>
         </header>
 

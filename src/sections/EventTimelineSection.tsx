@@ -1,58 +1,10 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SCHEDULE } from '@/data/schedule';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import './EventTimelineSection.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function EventTimelineSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const beamRef = useRef<HTMLDivElement | null>(null);
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const beam = beamRef.current;
-    if (!track || !beam || prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        beam,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: track,
-            start: 'top 72%',
-            end: 'bottom 72%',
-            scrub: 0.4,
-          },
-        }
-      );
-
-      itemRefs.current.forEach((item) => {
-        if (!item) return;
-        ScrollTrigger.create({
-          trigger: item,
-          start: 'top 74%',
-          onEnter: () => item.classList.add('is-lit'),
-          onLeaveBack: () => item.classList.remove('is-lit'),
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
   return (
     <section
       id="timeline"
-      ref={sectionRef}
       className="event-timeline"
       aria-labelledby="event-timeline-title"
     >
@@ -72,9 +24,9 @@ export function EventTimelineSection() {
           </p>
         </header>
 
-        <div ref={trackRef} className="timeline-track">
+        <div className="timeline-track">
           <div className="timeline-spine" aria-hidden="true">
-            <div ref={beamRef} className="timeline-spine__beam" />
+            <div className="timeline-spine__beam" />
           </div>
 
           <ol className="timeline-list">
@@ -83,10 +35,7 @@ export function EventTimelineSection() {
               return (
                 <li
                   key={`${item.day}-${item.time}-${item.title}`}
-                  ref={(el) => {
-                    itemRefs.current[index] = el;
-                  }}
-                  className={`timeline-item ${side} ${prefersReducedMotion ? 'is-lit' : ''}`}
+                  className={`timeline-item ${side} is-lit`}
                 >
                   <span className="timeline-node" aria-hidden="true">
                     <span className="timeline-node__core" />

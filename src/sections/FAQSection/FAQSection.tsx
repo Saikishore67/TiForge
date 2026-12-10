@@ -33,7 +33,7 @@ export function FAQSection() {
         </header>
 
         <div className="faq-list">
-          {FAQ_ITEMS.slice(0, 4).map((item, index) => {
+          {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             const questionId = `${sectionId}-question-${index}`;
             const answerId = `${sectionId}-answer-${index}`;
@@ -82,11 +82,6 @@ export function FAQSection() {
                     >
                       <div className="faq-item__answer">
                         {item.answer}
-                        {item.needsConfirmation && (
-                          <span className="faq-item__draft-note">
-                            Organiser confirmation required before publishing.
-                          </span>
-                        )}
                       </div>
                     </motion.div>
                   )}

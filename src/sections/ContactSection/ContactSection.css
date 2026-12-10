@@ -1,6 +1,6 @@
 .contact-section {
   position: relative;
-  padding-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(24px, 3vw, 40px);
   padding-bottom: clamp(24px, 3vw, 40px);
   background: var(--color-black);
   overflow: hidden;
