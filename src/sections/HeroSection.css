@@ -85,6 +85,16 @@
   );
 }
 
+.hero__series-label {
+  margin-top: -0.45rem;
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(255, 99, 51, 0.24);
+}
+
 .hero__wordmark-wrap {
   width: 100%;
   max-width: 1400px;
@@ -281,6 +291,11 @@
     font-size: 0.62rem;
     letter-spacing: 0.14em;
     gap: 0.6rem;
+  }
+
+  .hero__series-label {
+    font-size: clamp(1rem, 4.8vw, 1.3rem);
+    letter-spacing: 0.06em;
   }
 
   .hero__actions {

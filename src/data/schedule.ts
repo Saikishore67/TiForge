@@ -11,7 +11,25 @@ export const SCHEDULE: ScheduleItem[] = [
     id: 'day-1-hackathon-start',
     day: 1,
     time: '10:00 AM',
-    title: 'Hackathon Starts',
+    title: 'Build Kickoff',
+  },
+  {
+    id: 'day-1-evaluation-round-one',
+    day: 1,
+    time: '11:30 AM–12:30 PM',
+    title: 'Round One Evaluation',
+  },
+  {
+    id: 'day-1-evaluation-round-two',
+    day: 1,
+    time: '4:30–5:30 PM',
+    title: 'Round Two Evaluation',
+  },
+  {
+    id: 'day-2-dj',
+    day: 2,
+    time: '12:00–1:00 AM',
+    title: 'DJ Set',
   },
   {
     id: 'day-2-final-evaluation',
@@ -23,7 +41,7 @@ export const SCHEDULE: ScheduleItem[] = [
     id: 'day-2-final-presentations',
     day: 2,
     time: '11:30 AM',
-    title: 'Presentations · Final 5 Teams',
+    title: 'Finalist Presentations · Top 5 Teams',
   },
   {
     id: 'day-2-valedictory',

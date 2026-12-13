@@ -1,4 +1,4 @@
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, UserRound } from 'lucide-react';
 import { PrimaryButton } from '@/components/Buttons/PrimaryButton';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { CONTACT_CONFIG } from '@/data/contactConfig';
@@ -12,42 +12,58 @@ export function ContactSection() {
       aria-label="Contact and registration"
     >
       <div className="container contact-section__container">
-        <div className="contact-bar">
-          <div className="contact-bar__item">
-            <MapPin size={16} className="contact-bar__icon" aria-hidden="true" />
+        <header className="contact-section__header">
+          <p className="contact-section__eyebrow">CALL THE ORGANIZERS</p>
+          <h2 className="contact-section__title">Get in <span>touch.</span></h2>
+        </header>
 
-            <div className="contact-bar__text">
-              <span className="contact-bar__label">VENUE</span>
-              <span className="contact-bar__value">
-                RAJALAKSHMI ENGINEERING COLLEGE, CHENNAI
-              </span>
+        <div className="contact-grid">
+          <article className="contact-card contact-card--venue">
+            <div className="contact-card__topline">
+              <span className="contact-card__label">VENUE</span>
+              <MapPin size={18} className="contact-card__icon" aria-hidden="true" />
             </div>
-          </div>
-
-          <div className="contact-bar__divider" aria-hidden="true" />
+            <h3 className="contact-card__value">Rajalakshmi Engineering College</h3>
+            <p className="contact-card__detail">Chennai, Tamil Nadu, India</p>
+          </article>
 
           {CONTACT_CONFIG.email && (
-            <div className="contact-bar__item">
-              <Mail size={16} className="contact-bar__icon" aria-hidden="true" />
-
-              <div className="contact-bar__text">
-                <span className="contact-bar__label">EMAIL</span>
-                <a
-                  href={`mailto:${CONTACT_CONFIG.email}`}
-                  className="contact-bar__value contact-bar__link"
-                >
-                  {CONTACT_CONFIG.email}
-                </a>
+            <article className="contact-card contact-card--email">
+              <div className="contact-card__topline">
+                <span className="contact-card__label">EMAIL</span>
+                <Mail size={18} className="contact-card__icon" aria-hidden="true" />
               </div>
-            </div>
+              <a
+                href={`mailto:${CONTACT_CONFIG.email}`}
+                className="contact-card__value contact-card__link"
+              >
+                {CONTACT_CONFIG.email}
+              </a>
+              <p className="contact-card__detail">Send us your questions</p>
+            </article>
           )}
 
-          <div className="contact-bar__cta">
-            <PrimaryButton
-              label="Register Now"
-              href={SITE_CONFIG.registerUrl}
-            />
-          </div>
+          <article className="contact-card contact-card--lead">
+            <div className="contact-card__topline">
+              <span className="contact-card__label">ORGANIZING LEAD</span>
+              <UserRound size={18} className="contact-card__icon" aria-hidden="true" />
+            </div>
+            <h3 className="contact-card__value">Dharshini</h3>
+            <a className="contact-card__phone" href="tel:+918925765198">+91 8925765198</a>
+          </article>
+
+          <article className="contact-card contact-card--lead">
+            <div className="contact-card__topline">
+              <span className="contact-card__label">ORGANIZING LEAD</span>
+              <UserRound size={18} className="contact-card__icon" aria-hidden="true" />
+            </div>
+            <h3 className="contact-card__value">Niveditha</h3>
+            <a className="contact-card__phone" href="tel:+916374185608">+91 6374185608</a>
+          </article>
+        </div>
+
+        <div className="contact-section__action">
+          <PrimaryButton label="Register Now" href={SITE_CONFIG.registerUrl} />
         </div>
 
         <div className="contact-watermark" aria-hidden="true">

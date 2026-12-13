@@ -13,14 +13,14 @@ export function EventTimelineSection() {
           <div className="event-timeline__heading-group">
             <p className="event-timeline__eyebrow text-eyebrow">
               <span className="event-timeline__eyebrow-rule" aria-hidden="true" />
-              <span>07 / MISSION TIMELINE</span>
+              <span>07 / EVENT SCHEDULE</span>
             </p>
             <h2 id="event-timeline-title" className="event-timeline__title">
-              Two Days. <span>One Build.</span>
+              FROM CHECK-IN TO <span>FINAL PITCH.</span>
             </h2>
           </div>
           <p className="event-timeline__lead">
-            Jan 30 — 31, 2027 · All times IST (UTC+05:30).
+            30–31 JAN 2027 · ALL TIMES IST
           </p>
         </header>
 

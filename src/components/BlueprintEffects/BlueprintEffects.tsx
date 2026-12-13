@@ -48,7 +48,7 @@ export function BlueprintEffects() {
         sparkle={0}
         shine={0.6}
         glow={0.4}
-        clickBurst
+        clickBurst={false}
         trailColor="#ff6333"
         gooeyFilter={false}
       />

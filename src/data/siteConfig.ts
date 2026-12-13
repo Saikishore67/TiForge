@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   eventName: 'TiForge 2.0',
   themeTitle: 'RE:IMAGINE',
   themeSubtitle: 'Engineering a Better Tomorrow.',
-  eyebrow: 'A INTERNATIONAL-LEVEL HACKATHON',
+  eyebrow: 'A NATIONAL-LEVEL HACKATHON',
   dateLabel: '30–31 JANUARY 2027',
   venueLabel: 'REC, CHENNAI',
   eventStartIso: '2027-01-30T10:00:00+05:30',

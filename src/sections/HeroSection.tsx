@@ -184,9 +184,8 @@ export function HeroSection({
           {/* Left: Massive TIFORGE lockup + details + CTAs */}
           <div ref={contentRef} className="hero__content">
             <div ref={revealRefCallbacks[0]} className="hero__kicker">
-              AN INTERNATIONAL LEVEL HACKATHON
+              AN NATIONAL LEVEL HACKATHON
             </div>
-
             <div ref={revealRefCallbacks[1]} className="hero__wordmark-wrap">
               <h1 className="hero__wordmark" aria-label="TiForge 2.0">
                 <TechText
@@ -219,6 +218,7 @@ export function HeroSection({
                 />
               </h1>
             </div>
+            <p className="hero__series-label">HacTiVate : Pre Titanium 2027</p>
 
             <div ref={revealRefCallbacks[2]} className="hero__date">
               30 — 31 JAN 2027
