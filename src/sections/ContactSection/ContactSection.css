@@ -74,8 +74,8 @@
   border-right: 1px solid rgba(240, 238, 232, 0.12);
 }
 
-.contact-card--venue { grid-column: span 8; }
-.contact-card--email { grid-column: span 4; }
+.contact-card--venue { grid-column: span 7; }
+.contact-card--email { grid-column: span 5; }
 .contact-card--lead { grid-column: span 6; min-height: 148px; }
 
 .contact-card:hover { background-color: rgba(255, 99, 51, 0.035); }
@@ -110,6 +110,12 @@
 }
 
 .contact-card__link { color: #ff9b62; }
+.contact-card--email .contact-card__value {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
 .contact-card__link:hover { color: #f0eee8; }
 
 .contact-card__phone {
